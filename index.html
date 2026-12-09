@@ -117,7 +117,7 @@ footer{backdrop-filter:blur(12px)}
 .city-scene img{display:block;width:100%;height:auto}
 .city-enter{display:block;margin:18px auto 0;padding:13px 34px;border:1px solid #ff6576;background:linear-gradient(120deg,#ff233f,#a90b27);color:#fff;font:800 1rem Vazirmatn,Tahoma,sans-serif;box-shadow:0 0 24px #ff233f55;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .city-enter:hover{transform:translateY(-3px);box-shadow:0 0 34px #ff233f88}
-</style></head>
+.booking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}.booking-slot{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px 18px;background:linear-gradient(120deg,#160b14f5,#09080ef5);border:1px solid #ff33465b;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}.booking-slot:hover{transform:translateY(-2px);border-color:#ff6475;box-shadow:0 0 18px #ff233f24}.booking-slot:has(input:checked){border-color:#ff334f;box-shadow:0 0 20px #ff233f45;background:linear-gradient(120deg,#2a0d19,#100910)}.booking-slot input{width:18px;height:18px;accent-color:#ff2948;flex:0 0 auto}.booking-slot .slot-time{font-weight:800;color:#fff}.booking-slot strong{margin-right:auto;color:var(--gold);font-size:.9rem;white-space:nowrap}.reserve-button{min-width:210px}.reservation-success{max-width:760px;margin:24px auto 0;padding:24px;text-align:center;background:linear-gradient(135deg,#10251b,#0b1110);border:1px solid #3fe7a1;box-shadow:0 0 25px #3fe7a125;line-height:2}.reservation-success strong{color:#70f0ae;font-size:1.15rem}.reservation-success p{margin:8px 0 0;color:#f1e8ed}@media(max-width:650px){.booking-list{grid-template-columns:1fr}.booking-slot{padding:14px}.booking-slot strong{font-size:.82rem}}</style></head>
 <body>
 <div class="oc-cursor" aria-hidden="true"></div><div class="oc-cursor-dot" aria-hidden="true"></div>
 <a class="crest-corner" href="#home" aria-label="OneChance crest"><img src="./onechance-crest-transparent.png" alt="نشان OneChance"></a><div class="frame" aria-hidden="true"></div>
@@ -151,7 +151,23 @@ footer{backdrop-filter:blur(12px)}
 <a class="link" style="--c:#3fe7a1" href="https://ble.ir/join/8bzuHYEmPF" target="_blank" rel="noopener noreferrer"><span class="link-icon"><img src="./bale-logo.jpg" alt="Bale"></span><div><div class="link-title">BALE</div><div class="link-sub">گروه بله</div><button class="copy-address" type="button" data-copy="https://ble.ir/join/8bzuHYEmPF">کپی لینک</button></div><span class="link-arrow">↗</span></a>
 <a class="link" style="--c:#9da9ff" href="https://s.team/chat/fSGARp2v" target="_blank" rel="noopener noreferrer"><span class="link-icon"><img src="./steam-logo.png" alt="Steam"></span><div><div class="link-title">STEAM GROUP CHAT</div><div class="link-sub">گپ استیم</div><button class="copy-address" type="button" data-copy="https://s.team/chat/fSGARp2v">کپی لینک</button></div><span class="link-arrow">↗</span></a>
 </div></section>
-<section class="page" id="shahr-farsh"><div class="page-head"><span class="eyebrow">WELCOME TO CARPET CITY</span><h2>ورود به شهر فرش</h2><p>به شهر فرش خوش آمدید!</p></div><div class="city-scene"><img src="./shahr-farsh.jpg" alt="شهر فرش؛ شهر فرش بهترینه"></div><button class="city-enter" id="cityEnter" type="button">ورود به شهر فرش</button></section>
+<section class="page" id="shahr-farsh">
+<div id="cityWelcome"><div class="page-head"><span class="eyebrow">WELCOME TO CARPET CITY</span><h2>ورود به شهر فرش</h2><p>به شهر فرش خوش آمدید!</p></div><div class="city-scene"><img src="./shahr-farsh.jpg" alt="شهر فرش؛ شهر فرش بهترینه"></div><button class="city-enter" id="cityEnter" type="button">ورود به شهر فرش</button></div>
+<div id="bookingArea" hidden>
+<div class="page-head"><span class="eyebrow">CARPET CITY RESERVATION</span><h2>رزرو سانس</h2><p>سانس مورد نظرت رو انتخاب کن.</p></div>
+<div class="booking-list">
+<label class="booking-slot"><input type="radio" name="citySlot" value="۷ تا ۹ صبح"><span class="slot-time">۷ تا ۹ صبح</span><strong>۵۰۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۹ تا ۱۱ صبح"><span class="slot-time">۹ تا ۱۱ صبح</span><strong>۵۰۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۳ تا ۵ بعد از ظهر"><span class="slot-time">۳ تا ۵ بعد از ظهر</span><strong>۳۵۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۵ تا ۷ شب"><span class="slot-time">۵ تا ۷ شب</span><strong>۳۵۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۷ تا ۹ شب"><span class="slot-time">۷ تا ۹ شب</span><strong>۳۵۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۹ تا ۱۱ شب"><span class="slot-time">۹ تا ۱۱ شب</span><strong>۳۵۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۱۱ شب تا ۱ بامداد"><span class="slot-time">۱۱ شب تا ۱ بامداد</span><strong>۶۰۰ هزار تومان</strong></label>
+<label class="booking-slot"><input type="radio" name="citySlot" value="۱ تا ۳ صبح"><span class="slot-time">۱ تا ۳ صبح</span><strong>۷۵۰ هزار تومان</strong></label>
+</div>
+<button class="city-enter reserve-button" id="reserveSlot" type="button">رزرو سانس</button>
+<div class="reservation-success" id="reservationSuccess" role="status" aria-live="polite" hidden><strong>سانس شما با موفقیت رزرو شد ✅</strong><p>لطفا 5 دقیقه قبل از شروع سانس در مکان حضور داشته باشید . 🌙</p><p>به موقع برسید چون سپهر منتظر غذاست 🍆</p></div>
+</div></section>
 </main><footer><div class="made"><span>MADE BY</span><strong>SHAYANGEM</strong><span class="diamond">◆</span></div><div class="footnote">ONECHANCE · OFFICIAL COMMUNITY</div></footer><div class="toast" id="toast" role="status">کپی شد</div>
 <script>
 const pages=[...document.querySelectorAll('.page')], navButtons=[...document.querySelectorAll('nav button[data-page]')];
@@ -160,7 +176,8 @@ navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-home-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.homePage)}));
 if(location.hash&&document.querySelector('.page'+location.hash))showPage(location.hash.slice(1));
 const toast=document.getElementById('toast');
-document.getElementById('cityEnter')?.addEventListener('click',()=>{toast.textContent='به‌زودی سانس‌های شهر فرش اضافه می‌شوند!';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)});document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent='لینک کپی شد';}catch{toast.textContent=b.dataset.copy;}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}));
+document.getElementById('cityEnter')?.addEventListener('click',()=>{document.getElementById('cityWelcome').hidden=true;document.getElementById('bookingArea').hidden=false;});
+document.getElementById('reserveSlot')?.addEventListener('click',()=>{const chosen=document.querySelector('input[name="citySlot"]:checked');const success=document.getElementById('reservationSuccess');if(!chosen){toast.textContent='لطفاً اول یک سانس انتخاب کن.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);return;}success.hidden=false;success.scrollIntoView({behavior:'smooth',block:'center'});});document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent='لینک کپی شد';}catch{toast.textContent=b.dataset.copy;}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}));
 
 /* Custom cursor: desktop only; native touch behavior stays unchanged */
 const ocCursor=document.querySelector('.oc-cursor'),ocDot=document.querySelector('.oc-cursor-dot');
