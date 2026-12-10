@@ -117,7 +117,8 @@ footer{backdrop-filter:blur(12px)}
 .city-scene img{display:block;width:100%;height:auto}
 .city-enter{display:block;margin:18px auto 0;padding:13px 34px;border:1px solid #ff6576;background:linear-gradient(120deg,#ff233f,#a90b27);color:#fff;font:800 1rem Vazirmatn,Tahoma,sans-serif;box-shadow:0 0 24px #ff233f55;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .city-enter:hover{transform:translateY(-3px);box-shadow:0 0 34px #ff233f88}
-.booking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}.booking-slot{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px 18px;background:linear-gradient(120deg,#160b14f5,#09080ef5);border:1px solid #ff33465b;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}.booking-slot:hover{transform:translateY(-2px);border-color:#ff6475;box-shadow:0 0 18px #ff233f24}.booking-slot:has(input:checked){border-color:#ff334f;box-shadow:0 0 20px #ff233f45;background:linear-gradient(120deg,#2a0d19,#100910)}.booking-slot input{width:18px;height:18px;accent-color:#ff2948;flex:0 0 auto}.booking-slot .slot-time{font-weight:800;color:#fff}.booking-slot strong{margin-right:auto;color:var(--gold);font-size:.9rem;white-space:nowrap}.reserve-button{min-width:210px}.reservation-success{max-width:760px;margin:24px auto 0;padding:24px;text-align:center;background:linear-gradient(135deg,#10251b,#0b1110);border:1px solid #3fe7a1;box-shadow:0 0 25px #3fe7a125;line-height:2}.reservation-success strong{color:#70f0ae;font-size:1.15rem}.reservation-success p{margin:8px 0 0;color:#f1e8ed}@media(max-width:650px){.booking-list{grid-template-columns:1fr}.booking-slot{padding:14px}.booking-slot strong{font-size:.82rem}}.service-panel{margin:28px 0 18px;padding:22px;border:1px solid #74303d;border-radius:18px;background:#160d12}.service-panel h3{margin:0 0 8px;color:var(--gold)}.service-panel>p{color:#d3c2cb;margin:0 0 16px}.service-list{display:grid;gap:10px}.booking-total{margin-top:18px;padding:15px;border-radius:12px;background:#28131b;color:var(--gold);font-weight:800;text-align:center;font-size:1.08rem}</style></head>
+.booking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}.booking-slot{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px 18px;background:linear-gradient(120deg,#160b14f5,#09080ef5);border:1px solid #ff33465b;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}.booking-slot:hover{transform:translateY(-2px);border-color:#ff6475;box-shadow:0 0 18px #ff233f24}.booking-slot:has(input:checked){border-color:#ff334f;box-shadow:0 0 20px #ff233f45;background:linear-gradient(120deg,#2a0d19,#100910)}.booking-slot input{width:18px;height:18px;accent-color:#ff2948;flex:0 0 auto}.booking-slot .slot-time{font-weight:800;color:#fff}.booking-slot strong{margin-right:auto;color:var(--gold);font-size:.9rem;white-space:nowrap}
+.booking-slot.slot-full{opacity:.55;border-color:#777;cursor:not-allowed;background:linear-gradient(120deg,#171419,#0b0a0e)}.booking-slot.slot-full:hover{transform:none;box-shadow:none;border-color:#777}.booking-slot.slot-full .slot-time,.booking-slot.slot-full strong{color:#aaa}.slot-status{margin-right:auto;color:#ff8794;font-size:.75rem;font-weight:800;white-space:nowrap}.booking-slot.slot-full strong{margin-right:0}.reserve-button{min-width:210px}.reservation-success{max-width:760px;margin:24px auto 0;padding:24px;text-align:center;background:linear-gradient(135deg,#10251b,#0b1110);border:1px solid #3fe7a1;box-shadow:0 0 25px #3fe7a125;line-height:2}.reservation-success strong{color:#70f0ae;font-size:1.15rem}.reservation-success p{margin:8px 0 0;color:#f1e8ed}@media(max-width:650px){.booking-list{grid-template-columns:1fr}.booking-slot{padding:14px}.booking-slot strong{font-size:.82rem}}.service-panel{margin:28px 0 18px;padding:22px;border:1px solid #74303d;border-radius:18px;background:#160d12}.service-panel h3{margin:0 0 8px;color:var(--gold)}.service-panel>p{color:#d3c2cb;margin:0 0 16px}.service-list{display:grid;gap:10px}.booking-total{margin-top:18px;padding:15px;border-radius:12px;background:#28131b;color:var(--gold);font-weight:800;text-align:center;font-size:1.08rem}</style></head>
 <body>
 <div class="oc-cursor" aria-hidden="true"></div><div class="oc-cursor-dot" aria-hidden="true"></div>
 <a class="crest-corner" href="#home" aria-label="OneChance crest"><img src="./onechance-crest-transparent.png" alt="نشان OneChance"></a><div class="frame" aria-hidden="true"></div>
@@ -191,6 +192,33 @@ document.querySelectorAll('[data-home-page]').forEach(a=>a.addEventListener('cli
 if(location.hash&&document.querySelector('.page'+location.hash))showPage(location.hash.slice(1));
 const toast=document.getElementById('toast');
 document.getElementById('cityEnter')?.addEventListener('click',()=>{document.getElementById('cityWelcome').hidden=true;document.getElementById('bookingArea').hidden=false;});
+// سانس‌های تصادفی روزانه؛ با تاریخ UTC برای همه بازدیدکنندگان یکسان است.
+const dailySlotValues = (() => {
+ const values = [...document.querySelectorAll('input[name="citySlot"]')].map(input => input.value);
+ const dateKey = new Date().toISOString().slice(0,10);
+ let seed = 0;
+ for (let i=0;i<dateKey.length;i++) seed = (seed * 31 + dateKey.charCodeAt(i)) >>> 0;
+ const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+ const count = 2 + Math.floor(random() * 3);
+ const chosen = [];
+ while (chosen.length < count) {
+  const value = values[Math.floor(random() * values.length)];
+  if (!chosen.includes(value)) chosen.push(value);
+ }
+ return new Set(chosen);
+})();
+document.querySelectorAll('input[name="citySlot"]').forEach(input => {
+ if (dailySlotValues.has(input.value)) {
+  input.disabled = true;
+  input.checked = false;
+  const label = input.closest('.booking-slot');
+  label?.classList.add('slot-full');
+  const status = document.createElement('span');
+  status.className = 'slot-status';
+  status.textContent = 'تکمیل ظرفیت';
+  label?.appendChild(status);
+ }
+});
 const slotPrices={'۷ تا ۹ صبح':500,'۹ تا ۱۱ صبح':500,'۳ تا ۵ بعد از ظهر':350,'۵ تا ۷ شب':350,'۷ تا ۹ شب':350,'۹ تا ۱۱ شب':350,'۱۱ شب تا ۱ بامداد':600,'۱ تا ۳ صبح':750};const money=n=>new Intl.NumberFormat('fa-IR').format(n*1000)+' تومان';function updateBookingTotal(){const slot=document.querySelector('input[name="citySlot"]:checked');const services=[...document.querySelectorAll('.city-service:checked')];const total=(slot?slotPrices[slot.value]||0:0)+services.reduce((sum,item)=>sum+Number(item.dataset.price),0);document.getElementById('bookingTotal').textContent='مجموع سانس و خدمات: '+money(total);}document.querySelectorAll('input[name="citySlot"],.city-service').forEach(el=>el.addEventListener('change',updateBookingTotal));document.getElementById('reserveSlot')?.addEventListener('click',()=>{const chosen=document.querySelector('input[name="citySlot"]:checked');const services=[...document.querySelectorAll('.city-service:checked')];const success=document.getElementById('reservationSuccess');if(!chosen){toast.textContent='لطفاً اول یک سانس انتخاب کن.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);return;}if(!services.length){toast.textContent='ابتدا خدمات خود را انتخاب کنید';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);return;}success.hidden=false;success.scrollIntoView({behavior:'smooth',block:'center'});});document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.copy);toast.textContent='لینک کپی شد';}catch{toast.textContent=b.dataset.copy;}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}));
 
 /* Custom cursor: desktop only; native touch behavior stays unchanged */
