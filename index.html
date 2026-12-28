@@ -205,6 +205,22 @@ footer{backdrop-filter:blur(12px)}
 .wheel-panel>.game-button{grid-column:1/-1}
 @media(max-width:480px){.roulette-cell{min-height:34px}.roulette-table-frame{padding:8px}.wheel-panel{grid-template-columns:1fr 100px}.wheel-display{width:92px;height:92px}.chip-shop{grid-template-columns:1fr}}
 
+
+/* OneChance arcade refresh: coin wheel and Carpet City runner */
+.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.coin-wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;margin:16px 0;background:linear-gradient(110deg,#261b08,#100d0a);border:1px solid #e8c36f}
+.coin-wallet span{font-size:.76rem;color:#f2d89b;font-weight:800;letter-spacing:.08em}.coin-wallet strong{font-size:1.55rem;color:#ffe4a0;direction:ltr}
+.wheel-panel{padding:17px;margin:16px 0;background:linear-gradient(135deg,#160b17,#0b0b10);border:1px solid #d6ad61;display:grid;grid-template-columns:1fr 120px;gap:12px;align-items:center}
+.wheel-panel h4{margin:5px 0;color:#ffe0a0;font-size:1.05rem}.wheel-panel p{margin:0;color:#cfc1c9;font-size:.75rem;line-height:1.9}
+.wheel-display{grid-column:2;grid-row:1/3;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px double #f0c66e;background:conic-gradient(#8b1730 0 60deg,#e5b95e 60deg 120deg,#164c39 120deg 180deg,#8b1730 180deg 240deg,#e5b95e 240deg 300deg,#164c39 300deg);box-shadow:0 0 25px #e8bd6750,inset 0 0 0 5px #160c12;color:white;text-shadow:0 2px 5px #000}
+.wheel-display span{font-size:.7rem;font-weight:900}.wheel-display strong{font-size:1.05rem}.wheel-display small{font-size:.48rem;letter-spacing:.1em}.wheel-display.spinning{animation:wheelSpin 1.7s cubic-bezier(.12,.75,.2,1)}
+@keyframes wheelSpin{to{transform:rotate(1440deg)}}.wheel-panel>.game-button{grid-column:1/-1}
+.runner-hud{display:flex;justify-content:space-between;padding:9px 12px;margin:12px 0 0;background:#100b12;border:1px solid #ff405b66;color:#f5d6dc;font-size:.8rem}
+.runner-hud b{color:#ffe09a;font-variant-numeric:tabular-nums}.runner-scene{position:relative;overflow:hidden;border:2px solid #a87d45;background:#c78d5a;line-height:0}
+.runner-scene canvas{display:block;width:100%;height:auto;touch-action:manipulation}.runner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#09070dcc;color:white;text-align:center;line-height:1.7}.runner-overlay strong{font-size:1.1rem;color:#ffe0a0}.runner-overlay span{font-size:.78rem}
+.runner-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.runner-help{min-height:0!important;margin:9px 0 0!important;font-size:.72rem!important;color:#cbbcc4!important}
+@media(max-width:760px){.games-grid{grid-template-columns:1fr}.wheel-panel{grid-template-columns:1fr 100px}.wheel-display{width:92px;height:92px}}
+
 </style></head>
 <body>
 <div class="oc-cursor" aria-hidden="true"></div><div class="oc-cursor-dot" aria-hidden="true"></div>
@@ -252,34 +268,15 @@ footer{backdrop-filter:blur(12px)}
 <section class="page" id="games">
 <div class="page-head"><span class="eyebrow">ONECHANCE ARCADE</span><h2>بازی و سرگرمی</h2><p>رولت شانسی برای سرگرمی و چالش‌های مرحله‌ای شهر فرش؛ بدون شرط‌بندی.</p></div>
 <div class="games-grid">
- <article class="game-card casino-card">
-  <div class="game-icon">🎰</div><span class="game-label">ONECHANCE ROULETTE</span><h3>میز رولت</h3>
-  <p>میز رولت با اعداد ۰ تا ۳۶، رنگ‌بندی کلاسیک و چرخش نمایشی. نتیجه هر دور فقط برای سرگرمی نمایش داده می‌شود.</p>
-  <div class="roulette-stage">
-   <div class="roulette-number" id="rouletteNumber"><span>نتیجه آخرین چرخش</span><strong>—</strong><small>EUROPEAN ROULETTE · 0–36</small></div>
-   <div class="roulette-color" id="rouletteColor">میز آماده است</div>
-  </div>
-  <div class="roulette-table-frame"><div class="roulette-table-top"><span>ONECHANCE</span><span>EUROPEAN TABLE</span><span>0 — 36</span></div>
-   <div class="roulette-board" id="rouletteBoard" aria-label="جدول اعداد صفر تا سی و شش"></div>
-   <div class="roulette-table-foot"><span>RED</span><span>BLACK</span><span>ZERO</span><span>NO WAGERS · JUST FOR FUN</span></div>
-  </div>
-  <button class="game-button" id="rouletteButton" type="button">چرخاندن رولت</button>
-  <p class="roulette-note">سبز: صفر · قرمز و مشکی: سایر خانه‌ها</p>
- </article>
  <article class="game-card escape-card">
   <div class="game-icon">🗝️</div><span class="game-label">CARPET CITY ESCAPE</span><h3>فرار از شهر فرش</h3>
-  <p>۳۰ چالش محاسباتی، الگوی عددی و منطق رو حل کن. هر جواب درست دقیقاً ۵٬۰۰۰ OC Coin جایزه داره.</p>
+  <p>۳۰ چالش رو حل کن و برای هر جواب درست ۵٬۰۰۰ OC Coin بگیر.</p>
   <div class="coin-wallet" aria-live="polite"><span>موجودی OC COIN</span><strong id="ocCoinBalance">۰</strong></div>
-  <div class="chip-wallet" aria-live="polite">
-   <strong>فروشگاه چیپ و کیف چیپ‌ها</strong>
-   <div class="chip-shop" id="chipShop"></div>
-   <div class="chip-balances" id="chipBalances"></div>
-  </div>
   <div class="wheel-panel">
-   <div><span class="game-label">100K OC COIN MILESTONE</span><h4>گردونه جایزه</h4><p>با رسیدن موجودی به ۱۰۰٬۰۰۰ OC Coin، یک چرخش رایگان باز می‌شود. موجودی کم نمی‌شود.</p></div>
+   <div><span class="game-label">LUCKY WHEEL</span><h4>گردونه جایزه</h4><p>به ازای هر ۵٬۰۰۰ OC Coin که از حل معماها می‌گیری، یک چرخش رایگان باز می‌شه. موجودی‌ات خرج نمی‌شه.</p></div>
    <div class="wheel-display" id="prizeWheel"><span>OC</span><strong>★</strong><small>LUCKY WHEEL</small></div>
-   <button class="game-button" id="wheelButton" type="button" disabled>گردونه در ۱۰۰٬۰۰۰ فعال می‌شود</button>
-   <p class="escape-feedback" id="wheelFeedback" role="status">با حل چالش‌ها موجودی‌ات رو افزایش بده.</p>
+   <button class="game-button" id="wheelButton" type="button" disabled>با حل معما چرخش بگیر</button>
+   <p class="escape-feedback" id="wheelFeedback" role="status">هنوز چرخشی نداری. اولین معما رو حل کن!</p>
   </div>
   <div class="escape-box">
    <div class="escape-progress" id="escapeProgress">مرحله ۱ از ۳۰</div>
@@ -289,8 +286,18 @@ footer{backdrop-filter:blur(12px)}
    <p class="escape-feedback" id="escapeFeedback" role="status" aria-live="polite">هر جواب درست، ۵٬۰۰۰ OC Coin جایزه داره.</p>
   </div>
  </article>
-</div>
-</section>
+ <article class="game-card runner-card">
+  <div class="game-icon">🏃</div><span class="game-label">PEJMAN CHASE · CARPET CITY</span><h3>فرار از پژمان!</h3>
+  <p>توی شهر فرش بدو، از موانع بپر و نذار پژمان جمشیدی بهت برسه! هرچی بیشتر دوام بیاری رکوردت بالاتر می‌ره.</p>
+  <div class="runner-hud"><span>امتیاز: <b id="runnerScore">۰</b></span><span>رکورد: <b id="runnerBest">۰</b></span></div>
+  <div class="runner-scene" id="runnerScene">
+   <canvas id="runnerCanvas" width="900" height="330" aria-label="بازی فرار در شهر فرش"></canvas>
+   <div class="runner-overlay" id="runnerOverlay"><strong>پژمان داره میاد! 😅</strong><span>برای شروع دکمه زیر رو بزن</span></div>
+  </div>
+  <div class="runner-controls"><button class="game-button" id="runnerStart" type="button">شروع فرار</button><button class="game-button runner-jump" id="runnerJump" type="button">پرش ⬆</button></div>
+  <p class="runner-help">کنترل: Space یا فلش بالا برای پرش. روی گوشی هم می‌تونی دکمه پرش رو بزنی.</p>
+ </article>
+</div></section>
 <section class="page" id="shahr-farsh">
 <div id="cityWelcome"><div class="page-head"><span class="eyebrow">WELCOME TO CARPET CITY</span><h2>ورود به شهر فرش</h2><p>به شهر فرش خوش آمدید!</p></div><div class="city-scene"><img src="./shahr-farsh.jpg" alt="شهر فرش؛ شهر فرش بهترینه"></div><button class="city-enter" id="cityEnter" type="button">ورود به شهر فرش</button></div>
 <div id="bookingArea" hidden>
@@ -392,132 +399,128 @@ helpOverlay.addEventListener('click',e=>{if(e.target===helpOverlay)closeHelp();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!helpOverlay.hidden)closeHelp();});
 document.getElementById('helpContact').addEventListener('click',()=>{helpOverlay.hidden=true;showPage('contact');});
 
-// گردونه عددی: قرعه‌کشی یکنواخت از ۰ تا ۳۶، بدون شرط‌بندی
-const rouletteNumber=document.getElementById('rouletteNumber');
-const rouletteColor=document.getElementById('rouletteColor');
-const rouletteButton=document.getElementById('rouletteButton');
-const rouletteBoard=document.getElementById('rouletteBoard');
-const redNumbers=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
-for(let n=0;n<=36;n++){
- const cell=document.createElement('span');
- cell.className='roulette-cell '+(n===0?'green':redNumbers.has(n)?'red':'black');
- cell.textContent=n.toLocaleString('fa-IR');
- cell.dataset.number=String(n);
- rouletteBoard.appendChild(cell);
+// کیف پول OC Coin و گردونه جایزه: شروع از صفر
+const solvedStorageKey='onechance_escape_solved_v3';
+const coinStorageKey='onechance_oc_coins_v2';
+const wheelStorageKey='onechance_wheel_spins_v2';
+let solvedStages=[],ocCoins=0,wheelSpins=0;
+try{
+ solvedStages=JSON.parse(localStorage.getItem(solvedStorageKey)||'[]');
+ if(!Array.isArray(solvedStages))solvedStages=[];
+ ocCoins=Math.max(0,Number(localStorage.getItem(coinStorageKey))||0);
+ wheelSpins=Math.max(0,Number(localStorage.getItem(wheelStorageKey))||0);
+}catch(e){}
+const coinBalanceEl=document.getElementById('ocCoinBalance');
+const wheelButton=document.getElementById('wheelButton');
+const wheelFeedback=document.getElementById('wheelFeedback');
+const chipFormat=n=>new Intl.NumberFormat('fa-IR').format(n);
+function saveChips(){
+ try{
+  localStorage.setItem(solvedStorageKey,JSON.stringify(solvedStages));
+  localStorage.setItem(coinStorageKey,String(ocCoins));
+  localStorage.setItem(wheelStorageKey,String(wheelSpins));
+ }catch(e){}
+}
+function renderChips(){
+ coinBalanceEl.textContent=chipFormat(ocCoins);
+ const earnedSpins=Math.floor(ocCoins/5000);
+ wheelButton.disabled=wheelSpins>=earnedSpins;
+ wheelButton.textContent=wheelSpins<earnedSpins?'چرخش رایگان آماده است':'با هر ۵٬۰۰۰ کوین یک چرخش می‌گیری';
+ if(wheelSpins>=earnedSpins)wheelFeedback.textContent='با حل معماهای بیشتر، چرخش بعدی باز می‌شه.';
 }
 function fairRandom(max){
  const range=0x100000000,limit=range-(range%max),buffer=new Uint32Array(1);
  do{crypto.getRandomValues(buffer);}while(buffer[0]>=limit);
  return buffer[0]%max;
 }
-rouletteButton.addEventListener('click',()=>{
- if(rouletteButton.disabled)return;
- rouletteButton.disabled=true;rouletteButton.textContent='در حال انتخاب...';
- rouletteBoard.querySelectorAll('.roulette-cell').forEach(c=>c.classList.remove('selected'));
- let ticks=0;
- const timer=setInterval(()=>{
-  const preview=fairRandom(37);
-  rouletteNumber.querySelector('strong').textContent=preview.toLocaleString('fa-IR');
-  ticks++;
-  if(ticks>=18){
-   clearInterval(timer);
-   const result=fairRandom(37),color=result===0?'سبز':redNumbers.has(result)?'قرمز':'مشکی';
-   rouletteNumber.querySelector('strong').textContent=result.toLocaleString('fa-IR');
-   rouletteColor.textContent='رنگ: '+color;
-   rouletteColor.style.color=result===0?'#64e6a5':redNumbers.has(result)?'#ff687b':'#d8d8df';
-   rouletteBoard.querySelector('[data-number="'+result+'"]').classList.add('selected');
-   rouletteButton.disabled=false;rouletteButton.textContent='انتخاب دوباره';
-  }
- },75);
-});
-
-// کیف پول OC Coin، فروشگاه چیپ و گردونه جایزه
-const chipTypes=[1000,5000,25000,50000,100000];
-const chipStorageKey='onechance_arcade_chips_v2';
-const solvedStorageKey='onechance_escape_solved_v2';
-const coinStorageKey='onechance_oc_coins_v1';
-const wheelStorageKey='onechance_wheel_spins_v1';
-let chipBalances={1000:0,5000:0,25000:0,50000:0,100000:0};
-let solvedStages=[],ocCoins=0,wheelSpins=0;
-try{
- const saved=JSON.parse(localStorage.getItem(chipStorageKey)||'{}');
- chipTypes.forEach(v=>chipBalances[v]=Math.max(0,Number(saved[v])||0));
- solvedStages=JSON.parse(localStorage.getItem(solvedStorageKey)||'[]');
- if(!Array.isArray(solvedStages))solvedStages=[];
- const hasCoinWallet=localStorage.getItem(coinStorageKey)!==null;
- ocCoins=Math.max(0,Number(localStorage.getItem(coinStorageKey))||0);
- if(!hasCoinWallet){
-  ocCoins=chipTypes.reduce((sum,value)=>sum+value*chipBalances[value],0);
-  localStorage.setItem(coinStorageKey,String(ocCoins));
- }
- wheelSpins=Math.max(0,Number(localStorage.getItem(wheelStorageKey))||0);
-}catch(e){}
-const chipBalancesEl=document.getElementById('chipBalances');
-const chipShopEl=document.getElementById('chipShop');
-const coinBalanceEl=document.getElementById('ocCoinBalance');
-const wheelButton=document.getElementById('wheelButton');
-const wheelFeedback=document.getElementById('wheelFeedback');
-const chipFormat=n=>new Intl.NumberFormat('fa-IR').format(n);
-function renderChips(){
- chipBalancesEl.innerHTML='';
- chipTypes.forEach(value=>{
-  const item=document.createElement('span');
-  item.className='chip-pill chip-'+value;
-  item.textContent=chipFormat(value/1000)+'K · '+chipFormat(chipBalances[value]);
-  chipBalancesEl.appendChild(item);
- });
- coinBalanceEl.textContent=chipFormat(ocCoins);
- chipShopEl.innerHTML='';
- chipTypes.forEach(value=>{
-  const button=document.createElement('button');
-  button.type='button';button.className='chip-buy';
-  button.textContent='خرید چیپ '+chipFormat(value/1000)+'K · '+chipFormat(value)+' OC';
-  button.disabled=ocCoins<value;
-  button.addEventListener('click',()=>{
-   if(ocCoins<value)return;
-   ocCoins-=value;chipBalances[value]++;saveChips();renderChips();
-   toast.textContent='چیپ با موفقیت خریداری شد.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);
-  });
-  chipShopEl.appendChild(button);
- });
- const available=Math.floor(ocCoins/100000);
- wheelButton.disabled=wheelSpins>=available;
- wheelButton.textContent=wheelSpins<available?'چرخش رایگان گردونه آماده است':'گردونه در ۱۰۰٬۰۰۰ OC Coin فعال می‌شود';
- wheelFeedback.textContent=wheelSpins<available?'یک چرخش رایگان آماده داری. موجودی OC Coin کم نمی‌شود.':'با رسیدن موجودی به مضرب بعدی ۱۰۰٬۰۰۰، چرخش بعدی باز می‌شود.';
-}
-function saveChips(){
- try{
-  localStorage.setItem(chipStorageKey,JSON.stringify(chipBalances));
-  localStorage.setItem(solvedStorageKey,JSON.stringify(solvedStages));
-  localStorage.setItem(coinStorageKey,String(ocCoins));
-  localStorage.setItem(wheelStorageKey,String(wheelSpins));
- }catch(e){}
-}
 renderChips();
 wheelButton.addEventListener('click',()=>{
- const available=Math.floor(ocCoins/100000);
- if(wheelSpins>=available)return;
+ const earnedSpins=Math.floor(ocCoins/5000);
+ if(wheelSpins>=earnedSpins)return;
  wheelButton.disabled=true;wheelButton.textContent='در حال چرخش...';
- const prizes=[5000,10000,15000,25000,50000,100000];
+ const prizes=[1000,2000,3000,5000,10000,15000];
  const wheel=document.getElementById('prizeWheel');
- wheel.classList.remove('spinning');
- void wheel.offsetWidth;wheel.classList.add('spinning');
+ wheel.classList.remove('spinning');void wheel.offsetWidth;wheel.classList.add('spinning');
  let ticks=0;
  const timer=setInterval(()=>{
-  const preview=prizes[fairRandom(prizes.length)];
-  wheel.querySelector('strong').textContent=chipFormat(preview);
+  wheel.querySelector('strong').textContent=chipFormat(prizes[fairRandom(prizes.length)]);
   ticks++;
   if(ticks>=18){
    clearInterval(timer);
    const prize=prizes[fairRandom(prizes.length)];
    ocCoins+=prize;wheelSpins++;
    wheel.classList.remove('spinning');wheel.querySelector('strong').textContent=chipFormat(prize);
-   wheelFeedback.textContent='تبریک! '+chipFormat(prize)+' OC Coin جایزه گرفتی. 🎉';
+   wheelFeedback.textContent='تبریک! '+chipFormat(prize)+' OC Coin جایزه گرفتی! 🎉';
    saveChips();renderChips();
   }
  },90);
 });
 
+// بازی دونده شهر فرش: پرش از موانع و فرار از پژمان
+(()=>{
+ const canvas=document.getElementById('runnerCanvas'),ctx=canvas.getContext('2d');
+ const overlay=document.getElementById('runnerOverlay'),startBtn=document.getElementById('runnerStart'),jumpBtn=document.getElementById('runnerJump');
+ const scoreEl=document.getElementById('runnerScore'),bestEl=document.getElementById('runnerBest');
+ let running=false,raf=0,last=0,score=0,speed=5,spawn=0,obstacles=[],dust=[],player={x:150,y:0,vy:0,ground:true};
+ let best=0;try{best=Number(localStorage.getItem('onechance_runner_best_v1'))||0;}catch(e){}
+ bestEl.textContent=best.toLocaleString('fa-IR');
+ const ground=265;
+ function jump(){if(!running){return;}if(player.ground){player.vy=-14;player.ground=false;}}
+ function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+ function drawCity(){
+  const g=ctx.createLinearGradient(0,0,0,330);g.addColorStop(0,'#f3c58a');g.addColorStop(1,'#b86c47');ctx.fillStyle=g;ctx.fillRect(0,0,900,330);
+  ctx.fillStyle='#784638';ctx.fillRect(0,ground,900,65);
+  ctx.fillStyle='#e7b77a';ctx.fillRect(0,ground+7,900,5);
+  for(let i=0;i<8;i++){let x=((i*145-(score*1.5)%145)+900)%900;ctx.fillStyle=i%2?'#9b5543':'#b96b4d';ctx.fillRect(x,105+(i%3)*20,72,160);ctx.fillStyle='#f6d29a';for(let w=0;w<3;w++)ctx.fillRect(x+12+w*19,125+(i%3)*20,9,15);}
+  ctx.fillStyle='#f0d7a1';ctx.fillRect(0,ground+30,900,5);for(let x=0;x<900;x+=60){ctx.fillStyle='#e9c68c';ctx.fillRect((x-(score*4)%60),ground+45,28,4);}
+  ctx.fillStyle='#4b2d26';ctx.font='bold 17px Tahoma';ctx.fillText('CARPET CITY',22,34);
+ }
+ function drawPlayer(){
+  const y=player.y;
+  ctx.strokeStyle='#20202a';ctx.lineWidth=9;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(player.x,y-35);ctx.lineTo(player.x-5,y-7);ctx.lineTo(player.x-17,y+2);ctx.moveTo(player.x-5,y-7);ctx.lineTo(player.x+11,y+2);ctx.stroke();
+  ctx.strokeStyle='#f0c7a2';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(player.x,y-30);ctx.lineTo(player.x-13,y-17);ctx.moveTo(player.x,y-30);ctx.lineTo(player.x+12,y-18);ctx.stroke();
+  rounded(player.x-12,y-62,24,29,8,'#2f75a8');ctx.fillStyle='#f0c7a2';ctx.beginPath();ctx.arc(player.x,y-74,12,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#222';ctx.beginPath();ctx.arc(player.x,y-78,12,Math.PI,Math.PI*2);ctx.fill();
+ }
+ function drawPursuer(){
+  const x=score<20?42:Math.max(28,85-Math.min(55,(score-20)*.4));
+  ctx.fillStyle='#26344c';ctx.fillRect(x-13,ground-59,27,42);
+  ctx.fillStyle='#e4b58e';ctx.beginPath();ctx.arc(x,ground-70,14,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#29212a';ctx.beginPath();ctx.arc(x,ground-75,14,Math.PI,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#26344c';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x-7,ground-18);ctx.lineTo(x-17,ground);ctx.moveTo(x+7,ground-18);ctx.lineTo(x+17,ground);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='bold 13px Tahoma';ctx.fillText('پژمان جمشیدی',x+20,ground-76);
+ }
+ function drawObstacle(o){ctx.fillStyle='#5d2f25';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#e9a45f';ctx.fillRect(o.x+5,ground-o.h+5,o.w-10,7);ctx.fillStyle='#3c211d';ctx.fillRect(o.x+o.w/2-3,ground-o.h+14,6,o.h-14);}
+ function frame(t){
+  if(!running)return;const dt=Math.min(32,t-last||16);last=t;
+  score+=dt*.012;speed=Math.min(11,5+score*.025);spawn-=dt;
+  if(spawn<=0){const h=28+fairRandom(42),w=22+fairRandom(18);obstacles.push({x:930,w,h});spawn=850+fairRandom(650)-Math.min(350,score*2);}
+  player.vy+=.72*(dt/16);player.y+=player.vy*(dt/16);
+  if(player.y>=ground){player.y=ground;player.vy=0;player.ground=true;}
+  obstacles.forEach(o=>o.x-=speed*(dt/16));obstacles=obstacles.filter(o=>o.x+o.w>0);
+  drawCity();obstacles.forEach(drawObstacle);drawPursuer();drawPlayer();
+  scoreEl.textContent=Math.floor(score).toLocaleString('fa-IR');
+  const hit=obstacles.some(o=>player.x+9>o.x&&player.x-9<o.x+o.w&&player.y>ground-o.h+5);
+  const caught=score>80&&Math.floor(score)%220<1;
+  if(hit||caught){endGame();return;}
+  raf=requestAnimationFrame(frame);
+ }
+ function endGame(){
+  running=false;cancelAnimationFrame(raf);startBtn.textContent='دوباره فرار کن';
+  const finalScore=Math.floor(score);
+  if(finalScore>best){best=finalScore;bestEl.textContent=best.toLocaleString('fa-IR');try{localStorage.setItem('onechance_runner_best_v1',String(best));}catch(e){}}
+  overlay.innerHTML='<strong>پژمان نزدیک شد! 😂</strong><span>امتیازت: '+finalScore.toLocaleString('fa-IR')+' · برای تلاش دوباره آماده‌ای؟</span>';overlay.hidden=false;
+ }
+ function startGame(){
+  cancelAnimationFrame(raf);running=true;score=0;speed=5;spawn=500;obstacles=[];player.y=ground;player.vy=0;player.ground=true;last=0;
+  overlay.hidden=true;startBtn.textContent='در حال فرار...';drawCity();raf=requestAnimationFrame(frame);
+ }
+ startBtn.addEventListener('click',startGame);jumpBtn.addEventListener('click',jump);
+ canvas.addEventListener('pointerdown',jump);
+ document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&document.getElementById('games').classList.contains('active')){e.preventDefault();jump();}});
+ drawCity();drawPursuer();drawPlayer();
+})();
 const escapeStages=[
  {q:'۲۴ + ۱۸ چند می‌شود؟',a:['42','۴۲'],h:'دهگان و یکان را جداگانه جمع کن.'},
  {q:'۹ × ۷ چند می‌شود؟',a:['63','۶۳'],h:'۹ بار ۷ را جمع کن.'},
