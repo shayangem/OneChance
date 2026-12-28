@@ -471,12 +471,44 @@ wheelButton.addEventListener('click',()=>{
  function jump(){if(!running){return;}if(player.ground){player.vy=-14;player.ground=false;}}
  function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
  function drawCity(){
-  const g=ctx.createLinearGradient(0,0,0,330);g.addColorStop(0,'#f3c58a');g.addColorStop(1,'#b86c47');ctx.fillStyle=g;ctx.fillRect(0,0,900,330);
-  ctx.fillStyle='#784638';ctx.fillRect(0,ground,900,65);
-  ctx.fillStyle='#e7b77a';ctx.fillRect(0,ground+7,900,5);
-  for(let i=0;i<8;i++){let x=((i*145-(score*1.5)%145)+900)%900;ctx.fillStyle=i%2?'#9b5543':'#b96b4d';ctx.fillRect(x,105+(i%3)*20,72,160);ctx.fillStyle='#f6d29a';for(let w=0;w<3;w++)ctx.fillRect(x+12+w*19,125+(i%3)*20,9,15);}
-  ctx.fillStyle='#f0d7a1';ctx.fillRect(0,ground+30,900,5);for(let x=0;x<900;x+=60){ctx.fillStyle='#e9c68c';ctx.fillRect((x-(score*4)%60),ground+45,28,4);}
-  ctx.fillStyle='#4b2d26';ctx.font='bold 17px Tahoma';ctx.fillText('CARPET CITY',22,34);
+  const g=ctx.createLinearGradient(0,0,0,330);g.addColorStop(0,'#d7a16d');g.addColorStop(1,'#75402f');ctx.fillStyle=g;ctx.fillRect(0,0,900,330);
+  // دیوارهای بازار فرش با قالی‌های آویزان
+  ctx.fillStyle='#542d27';ctx.fillRect(0,0,900,ground+5);
+  ctx.fillStyle='#a96b48';ctx.fillRect(0,0,900,12);
+  function carpet(x,y,w,h,base,accent){
+   ctx.save();ctx.translate(x,y);
+   ctx.fillStyle='#2d1b19';ctx.fillRect(4,5,w,h);
+   ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
+   ctx.strokeStyle='#e8c58a';ctx.lineWidth=4;ctx.strokeRect(5,5,w-10,h-10);
+   ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.strokeRect(12,12,w-24,h-24);
+   ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(w/2,18);ctx.lineTo(w-18,h/2);ctx.lineTo(w/2,h-18);ctx.lineTo(18,h/2);ctx.closePath();ctx.stroke();
+   ctx.fillStyle='#f0d39a';ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*.13,0,Math.PI*2);ctx.fill();
+   for(let k=0;k<4;k++){ctx.fillStyle=k%2?accent:'#f2d6a0';ctx.fillRect(17+k*9, h/2-3,5,6);ctx.fillRect(w-22-k*9,h/2-3,5,6);}
+   ctx.restore();
+  }
+  const colors=[['#9b263c','#e5b66d'],['#173e48','#d9ad67'],['#7c382c','#e8c68b'],['#34335f','#d9a85d'],['#6d293d','#e4c28a'],['#28533e','#e7c77f']];
+  for(let i=0;i<7;i++){
+   const x=((i*145-(score*1.25)%145)+900)%900;
+   carpet(x,36+(i%2)*18,105,145,colors[i%colors.length][0],colors[i%colors.length][1]);
+   ctx.fillStyle='#e7c68b';ctx.fillRect(x+12,181+(i%2)*18,4,13);ctx.fillRect(x+89,181+(i%2)*18,4,13);
+  }
+  // طاقچه‌ها و رول‌های فرش کنار دیوار
+  for(let i=0;i<9;i++){
+   const x=((i*112-(score*2)%112)+900)%900;
+   ctx.fillStyle='#4b2824';ctx.fillRect(x,208,78,20);
+   ctx.fillStyle=['#a52d3e','#1f5960','#c18b43'][i%3];ctx.fillRect(x+5,194,68,16);
+   ctx.fillStyle='#e5c28a';ctx.fillRect(x+5,194,68,3);
+  }
+  // کف خیابان با نقش فرش سرتاسری
+  ctx.fillStyle='#542d27';ctx.fillRect(0,ground,900,65);
+  ctx.fillStyle='#b98155';ctx.fillRect(0,ground+4,900,61);
+  for(let x=-(score*4%90);x<900;x+=90){
+   ctx.fillStyle='#8c2938';ctx.fillRect(x,ground+10,76,45);
+   ctx.strokeStyle='#e8c88e';ctx.lineWidth=2;ctx.strokeRect(x+5,ground+14,66,37);
+   ctx.strokeStyle='#31534b';ctx.beginPath();ctx.moveTo(x+12,ground+32);ctx.lineTo(x+38,ground+17);ctx.lineTo(x+64,ground+32);ctx.lineTo(x+38,ground+47);ctx.closePath();ctx.stroke();
+   ctx.fillStyle='#f1d49a';ctx.beginPath();ctx.arc(x+38,ground+32,4,0,Math.PI*2);ctx.fill();
+  }
+  ctx.fillStyle='#fff0d4';ctx.font='bold 17px Tahoma';ctx.fillText('بازار بزرگ شهر فرش',22,28);
  }
  function drawPlayer(){
   const y=player.y;
