@@ -444,7 +444,12 @@ try{
  chipTypes.forEach(v=>chipBalances[v]=Math.max(0,Number(saved[v])||0));
  solvedStages=JSON.parse(localStorage.getItem(solvedStorageKey)||'[]');
  if(!Array.isArray(solvedStages))solvedStages=[];
+ const hasCoinWallet=localStorage.getItem(coinStorageKey)!==null;
  ocCoins=Math.max(0,Number(localStorage.getItem(coinStorageKey))||0);
+ if(!hasCoinWallet){
+  ocCoins=chipTypes.reduce((sum,value)=>sum+value*chipBalances[value],0);
+  localStorage.setItem(coinStorageKey,String(ocCoins));
+ }
  wheelSpins=Math.max(0,Number(localStorage.getItem(wheelStorageKey))||0);
 }catch(e){}
 const chipBalancesEl=document.getElementById('chipBalances');
