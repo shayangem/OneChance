@@ -217,7 +217,7 @@ footer{backdrop-filter:blur(12px)}
 @keyframes wheelSpin{to{transform:rotate(1440deg)}}.wheel-panel>.game-button{grid-column:1/-1}
 .runner-hud{display:flex;justify-content:space-between;padding:9px 12px;margin:12px 0 0;background:#100b12;border:1px solid #ff405b66;color:#f5d6dc;font-size:.8rem}
 .runner-hud b{color:#ffe09a;font-variant-numeric:tabular-nums}.runner-scene{position:relative;overflow:hidden;border:2px solid #a87d45;background:#c78d5a;line-height:0}
-.runner-scene canvas{display:block;width:100%;height:auto;touch-action:manipulation}.runner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#09070dcc;color:white;text-align:center;line-height:1.7}.runner-overlay strong{font-size:1.1rem;color:#ffe0a0}.runner-overlay span{font-size:.78rem}
+.runner-scene canvas{display:block;width:100%;height:auto;touch-action:manipulation}.runner-overlay[hidden]{display:none}.runner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#09070dcc;color:white;text-align:center;line-height:1.7}.runner-overlay strong{font-size:1.1rem;color:#ffe0a0}.runner-overlay span{font-size:.78rem}
 .runner-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.runner-help{min-height:0!important;margin:9px 0 0!important;font-size:.72rem!important;color:#cbbcc4!important}
 @media(max-width:760px){.games-grid{grid-template-columns:1fr}.wheel-panel{grid-template-columns:1fr 100px}.wheel-display{width:92px;height:92px}}
 
@@ -402,12 +402,14 @@ document.getElementById('helpContact').addEventListener('click',()=>{helpOverlay
 // کیف پول OC Coin و گردونه جایزه: شروع از صفر
 const solvedStorageKey='onechance_escape_solved_v3';
 const coinStorageKey='onechance_oc_coins_v2';
+const earnedStorageKey='onechance_oc_earned_v2';
 const wheelStorageKey='onechance_wheel_spins_v2';
-let solvedStages=[],ocCoins=0,wheelSpins=0;
+let solvedStages=[],ocCoins=0,totalEarnedCoins=0,wheelSpins=0;
 try{
  solvedStages=JSON.parse(localStorage.getItem(solvedStorageKey)||'[]');
  if(!Array.isArray(solvedStages))solvedStages=[];
  ocCoins=Math.max(0,Number(localStorage.getItem(coinStorageKey))||0);
+ totalEarnedCoins=Math.max(0,Number(localStorage.getItem(earnedStorageKey))||0);
  wheelSpins=Math.max(0,Number(localStorage.getItem(wheelStorageKey))||0);
 }catch(e){}
 const coinBalanceEl=document.getElementById('ocCoinBalance');
@@ -418,12 +420,13 @@ function saveChips(){
  try{
   localStorage.setItem(solvedStorageKey,JSON.stringify(solvedStages));
   localStorage.setItem(coinStorageKey,String(ocCoins));
+  localStorage.setItem(earnedStorageKey,String(totalEarnedCoins));
   localStorage.setItem(wheelStorageKey,String(wheelSpins));
  }catch(e){}
 }
 function renderChips(){
  coinBalanceEl.textContent=chipFormat(ocCoins);
- const earnedSpins=Math.floor(ocCoins/5000);
+ const earnedSpins=Math.floor(totalEarnedCoins/5000);
  wheelButton.disabled=wheelSpins>=earnedSpins;
  wheelButton.textContent=wheelSpins<earnedSpins?'چرخش رایگان آماده است':'با هر ۵٬۰۰۰ کوین یک چرخش می‌گیری';
  if(wheelSpins>=earnedSpins)wheelFeedback.textContent='با حل معماهای بیشتر، چرخش بعدی باز می‌شه.';
@@ -582,7 +585,7 @@ escapeSubmit.addEventListener('click',()=>{
  const current=escapeOrder[escapeStage],stage=escapeStages[current],answer=normalizeAnswer(escapeAnswer.value);
  if(stage.a.some(a=>normalizeAnswer(a)===answer)){
   if(!solvedStages.includes(current)){
-   ocCoins+=5000;solvedStages.push(current);saveChips();renderChips();
+   ocCoins+=5000;totalEarnedCoins+=5000;solvedStages.push(current);saveChips();renderChips();
    escapeFeedback.textContent='آفرین! دقیقاً ۵٬۰۰۰ OC Coin گرفتی. 🎉';
   }else{
    escapeFeedback.textContent='این چالش قبلاً جایزه گرفته؛ این بار فقط برای تمرینه.';
