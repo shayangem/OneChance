@@ -28,14 +28,14 @@ footer{border-top:1px solid #ff33464d;background:#07060be8;text-align:center;pad
 @media(max-width:800px){.nav{padding:12px 0;flex-wrap:wrap;justify-content:center}.brand{margin-left:auto}.tagline{display:none}nav{justify-content:center;width:100%;order:3}nav button{padding:8px 10px}.ranks,.links,.contact-steps{grid-template-columns:1fr}.home{min-height:calc(100vh - 200px)}}@media(max-width:480px){.brand img{width:40px;height:40px}.brand strong{font-size:.95rem}nav button{font-size:.76rem;padding:8px}.rule{grid-template-columns:43px 1fr;padding:14px 12px;gap:12px}.rule-num{font-size:1.55rem}.link{padding:13px}.link-icon{width:47px;height:47px;flex-basis:47px}.rank{padding:14px}.frame{inset:4px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Fixed OneChance crest: transparent cutout with red neon and hover beam */
-.crest-corner{position:fixed;right:24px;bottom:22px;width:clamp(190px,23vw,330px);aspect-ratio:1;z-index:30;display:block;isolation:isolate;cursor:pointer;filter:drop-shadow(0 0 8px rgba(255,20,55,.45));transition:filter .25s ease,transform .25s ease;transform-origin:bottom right}
+.crest-corner{position:fixed;right:20px;bottom:18px;width:104px;aspect-ratio:1;z-index:30;display:block;isolation:isolate;cursor:pointer;filter:drop-shadow(0 0 8px rgba(255,20,55,.45));transition:filter .25s ease,transform .25s ease;transform-origin:bottom right}
 .crest-corner img{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:2}
 .crest-corner:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #ff263f;box-shadow:0 0 12px #ff263f,0 0 30px #ff173b80,inset 0 0 14px #ff173b40;z-index:1;pointer-events:none}
 .crest-corner:after{content:"";position:absolute;left:50%;top:50%;width:155%;height:155%;transform:translate(-50%,-50%) scale(.45);opacity:0;z-index:0;pointer-events:none;background:conic-gradient(from 200deg,transparent 0deg,transparent 285deg,#ff183b12 300deg,#ff263f9c 315deg,#ff6675 320deg,#ff183b1a 325deg,transparent 340deg);filter:blur(5px);border-radius:50%;transition:opacity .2s,transform .3s}
 .crest-corner:hover{transform:translateY(-5px) scale(1.035);filter:drop-shadow(0 0 15px #ff173b) drop-shadow(0 0 36px #ff173b9c)}
 .crest-corner:hover:after{opacity:1;transform:translate(-50%,-50%) scale(1);animation:beamPulse .85s ease-in-out infinite alternate}
 @keyframes beamPulse{from{filter:blur(5px);opacity:.55}to{filter:blur(12px);opacity:1}}
-@media(max-width:650px){.crest-corner{width:145px;right:9px;bottom:9px}.crest-corner:before{inset:-3px}}
+@media(max-width:650px){.crest-corner{width:78px;right:9px;bottom:9px}.crest-corner:before{inset:-3px}}
 
 /* Premium polish v7 */
 :root{--glass:rgba(12,9,16,.72);--line:rgba(255,65,89,.26)}
@@ -118,10 +118,39 @@ footer{backdrop-filter:blur(12px)}
 .city-enter{display:block;margin:18px auto 0;padding:13px 34px;border:1px solid #ff6576;background:linear-gradient(120deg,#ff233f,#a90b27);color:#fff;font:800 1rem Vazirmatn,Tahoma,sans-serif;box-shadow:0 0 24px #ff233f55;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .city-enter:hover{transform:translateY(-3px);box-shadow:0 0 34px #ff233f88}
 .booking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}.booking-slot{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px 18px;background:linear-gradient(120deg,#160b14f5,#09080ef5);border:1px solid #ff33465b;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}.booking-slot:hover{transform:translateY(-2px);border-color:#ff6475;box-shadow:0 0 18px #ff233f24}.booking-slot:has(input:checked){border-color:#ff334f;box-shadow:0 0 20px #ff233f45;background:linear-gradient(120deg,#2a0d19,#100910)}.booking-slot input{width:18px;height:18px;accent-color:#ff2948;flex:0 0 auto}.booking-slot .slot-time{font-weight:800;color:#fff}.booking-slot strong{margin-right:auto;color:var(--gold);font-size:.9rem;white-space:nowrap}
-.booking-slot.slot-full{opacity:.55;border-color:#777;cursor:not-allowed;background:linear-gradient(120deg,#171419,#0b0a0e)}.booking-slot.slot-full:hover{transform:none;box-shadow:none;border-color:#777}.booking-slot.slot-full .slot-time,.booking-slot.slot-full strong{color:#aaa}.slot-status{margin-right:auto;color:#ff8794;font-size:.75rem;font-weight:800;white-space:nowrap}.booking-slot.slot-full strong{margin-right:0}.reserve-button{min-width:210px}.reservation-success{max-width:760px;margin:24px auto 0;padding:24px;text-align:center;background:linear-gradient(135deg,#10251b,#0b1110);border:1px solid #3fe7a1;box-shadow:0 0 25px #3fe7a125;line-height:2}.reservation-success strong{color:#70f0ae;font-size:1.15rem}.reservation-success p{margin:8px 0 0;color:#f1e8ed}@media(max-width:650px){.booking-list{grid-template-columns:1fr}.booking-slot{padding:14px}.booking-slot strong{font-size:.82rem}}.service-panel{margin:28px 0 18px;padding:22px;border:1px solid #74303d;border-radius:18px;background:#160d12}.service-panel h3{margin:0 0 8px;color:var(--gold)}.service-panel>p{color:#d3c2cb;margin:0 0 16px}.service-list{display:grid;gap:10px}.booking-total{margin-top:18px;padding:15px;border-radius:12px;background:#28131b;color:var(--gold);font-weight:800;text-align:center;font-size:1.08rem}</style></head>
+.booking-slot.slot-full{opacity:.55;border-color:#777;cursor:not-allowed;background:linear-gradient(120deg,#171419,#0b0a0e)}.booking-slot.slot-full:hover{transform:none;box-shadow:none;border-color:#777}.booking-slot.slot-full .slot-time,.booking-slot.slot-full strong{color:#aaa}.slot-status{margin-right:auto;color:#ff8794;font-size:.75rem;font-weight:800;white-space:nowrap}.booking-slot.slot-full strong{margin-right:0}.reserve-button{min-width:210px}.reservation-success{max-width:760px;margin:24px auto 0;padding:24px;text-align:center;background:linear-gradient(135deg,#10251b,#0b1110);border:1px solid #3fe7a1;box-shadow:0 0 25px #3fe7a125;line-height:2}.reservation-success strong{color:#70f0ae;font-size:1.15rem}.reservation-success p{margin:8px 0 0;color:#f1e8ed}@media(max-width:650px){.booking-list{grid-template-columns:1fr}.booking-slot{padding:14px}.booking-slot strong{font-size:.82rem}}.service-panel{margin:28px 0 18px;padding:22px;border:1px solid #74303d;border-radius:18px;background:#160d12}.service-panel h3{margin:0 0 8px;color:var(--gold)}.service-panel>p{color:#d3c2cb;margin:0 0 16px}.service-list{display:grid;gap:10px}.booking-total{margin-top:18px;padding:15px;border-radius:12px;background:#28131b;color:var(--gold);font-weight:800;text-align:center;font-size:1.08rem}
+/* Compact dog button and FAQ support panel */
+.crest-corner{padding:0;border:0;background:transparent}
+.crest-corner:before{inset:-3px;border-width:1px}
+.crest-corner:after{display:none}
+.help-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(8px)}
+.help-overlay[hidden]{display:none}
+.help-panel{position:relative;width:min(560px,100%);max-height:min(82vh,760px);overflow:auto;padding:28px 24px 24px;background:linear-gradient(145deg,#180b14,#08070d 72%);border:1px solid #ff405b;box-shadow:0 0 45px #ff173b35;color:#fff;animation:enter .22s ease both}
+.help-close{position:absolute;left:14px;top:10px;border:0;background:transparent;color:#ff7182;font:normal 2rem Arial;cursor:pointer}
+.help-kicker{color:#ff7182;font-size:.68rem;letter-spacing:.2em;direction:ltr;text-align:center}
+.help-panel h2{text-align:center;font-size:1.45rem;margin:8px 0}
+.help-intro{text-align:center;color:#d8c6ce;font-size:.86rem;margin:0 0 20px}
+.help-faq{display:grid;gap:9px}
+.help-faq details{border:1px solid #ff344b55;background:#0d0a11;padding:0 15px}
+.help-faq summary{padding:14px 0;cursor:pointer;font-weight:700;color:#fff;line-height:1.7}
+.help-faq details[open] summary{color:#ff7888}
+.help-faq details p{margin:0;padding:0 0 15px;color:#d8cbd1;font-size:.85rem;line-height:2}
+.help-contact{display:block;text-align:center;margin-top:18px;padding:12px;background:linear-gradient(110deg,#ff2948,#a90c2b);color:white;text-decoration:none;font-weight:800;border:1px solid #ff7585}
+@media(max-width:480px){.help-panel{padding:25px 15px 18px}.help-panel h2{font-size:1.2rem}.help-faq summary{font-size:.87rem}}
+</style></head>
 <body>
 <div class="oc-cursor" aria-hidden="true"></div><div class="oc-cursor-dot" aria-hidden="true"></div>
-<a class="crest-corner" href="#home" aria-label="OneChance crest"><img src="./onechance-crest-transparent.png" alt="نشان OneChance"></a><div class="frame" aria-hidden="true"></div>
+<button class="crest-corner" id="helpDog" type="button" aria-label="راهنمای OneChance" aria-haspopup="dialog" aria-controls="helpPanel"><img src="./onechance-crest-transparent.png" alt="راهنمای OneChance"></button>
+<div class="help-overlay" id="helpOverlay" hidden><section class="help-panel" id="helpPanel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+<button class="help-close" id="helpClose" type="button" aria-label="بستن">×</button><div class="help-kicker">ONECHANCE SUPPORT</div><h2 id="helpTitle">مرکز راهنمایی وان‌چانس</h2><p class="help-intro">سلام! 🐾 جواب پرسش‌های پرتکرار رو از اینجا پیدا کن.</p>
+<div class="help-faq">
+<details open><summary>چطور با تیم مدیریت ارتباط بگیرم؟</summary><p>از منوی «ارتباط با ما» وارد شو. می‌تونی به سرور TeamSpeak با آدرس <bdi dir="ltr">onechance.ts70.ir</bdi> بیای و در بخش «ارتباط با مدیریت» پیام بدی. راه‌های تلگرام، دیسکورد، بله و گپ استیم هم همون‌جا قرار دارن.</p></details>
+<details><summary>وان‌چانس چطور ساخته شده؟</summary><p>وان‌چانس به‌عنوان یک کامیونیتی گیمینگ شکل گرفته و وب‌سایتش توسط SHAYANGEM طراحی و برنامه‌نویسی شده؛ ظاهر سایت با HTML و CSS ساخته شده و JavaScript بخش‌های تعاملی مثل جابه‌جایی صفحه‌ها و رزرو شهر فرش رو مدیریت می‌کنه.</p></details>
+<details><summary>وان‌چانس دقیقاً چیه؟</summary><p>یک کامیونیتی دوستانه برای بازی، همکاری و دورهمی. رتبه‌ها و کشورها بخشی از فضای داستانی و سرگرمی اختصاصی گروه هستن.</p></details>
+<details><summary>رتبه‌ها و مقام‌ها رو از کجا ببینم؟</summary><p>از منوی بالای سایت وارد بخش «رتبه‌ها و مقام‌ها» شو تا ساختار فعلی گروه رو ببینی.</p></details>
+<details><summary>چطور قوانین رو بخونم؟</summary><p>از منوی سایت بخش «قوانین» رو باز کن. بهتره قبل از فعالیت توی کامیونیتی، قوانین رو کامل بخونی.</p></details>
+<details><summary>برای رزرو شهر فرش چیکار کنم؟</summary><p>وارد بخش «شهر فرش» شو، سانس و خدمات موردنظرت رو انتخاب کن، بعد آشپز خدمات‌دهنده رو مشخص کن و رزرو رو بزن.</p></details>
+</div><a class="help-contact" href="#contact" id="helpContact">رفتن به صفحه ارتباط با ما</a></section></div><div class="frame" aria-hidden="true"></div>
 <header><div class="nav"><a class="brand" href="#home" data-page="home"><img src="./onechance-logo.jpg" alt="لوگوی OneChance"><span><strong><span>ONE</span>CHANCE</strong><small>OFFICIAL COMMUNITY</small></span></a>
 <nav aria-label="منوی اصلی"><button class="active" data-page="home">خانه</button><button data-page="about">درباره ما</button><button data-page="ranks">رتبه‌ها و مقام‌ها</button><button data-page="rules">قوانین</button><button data-page="contact">ارتباط با ما</button><button data-page="shahr-farsh">شهر فرش</button></nav><div class="tagline">یک فرصت، یک خانواده <b>♛</b></div></div></header>
 <main>
@@ -242,4 +271,14 @@ if(ocCursor&&ocDot&&window.matchMedia('(hover:hover) and (pointer:fine)').matche
  document.addEventListener('mouseenter',()=>{if(shown){ocCursor.style.opacity='1';ocDot.style.opacity='1'}});
 }
 
+
+const helpOverlay=document.getElementById('helpOverlay');
+const helpDog=document.getElementById('helpDog');
+const helpClose=document.getElementById('helpClose');
+function closeHelp(){helpOverlay.hidden=true;helpDog.focus();}
+helpDog.addEventListener('click',()=>{helpOverlay.hidden=false;helpClose.focus();});
+helpClose.addEventListener('click',closeHelp);
+helpOverlay.addEventListener('click',e=>{if(e.target===helpOverlay)closeHelp();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!helpOverlay.hidden)closeHelp();});
+document.getElementById('helpContact').addEventListener('click',()=>{helpOverlay.hidden=true;showPage('contact');});
 </script></body></html>
