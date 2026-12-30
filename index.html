@@ -594,6 +594,13 @@ wheelButton.addEventListener('click',()=>{
   drawCity();obstacles.forEach(drawObstacle);drawPursuer();drawPlayer();
   if(difficulty==='hard'){ctx.fillStyle='#fff0d4';ctx.font='bold 16px Tahoma';ctx.fillText('فرار کن! پزشکیان دنبالت است',620,28);}
   scoreEl.textContent=Math.floor(score).toLocaleString('fa-IR');
+  if(score>=1000){
+   running=false;cancelAnimationFrame(raf);startBtn.textContent='دوباره بازی کن';easyBtn.disabled=false;hardBtn.disabled=false;
+   const finalScore=Math.floor(score);
+   if(finalScore>best){best=finalScore;bestEl.textContent=best.toLocaleString('fa-IR');try{localStorage.setItem('onechance_runner_best_v1',String(best));}catch(e){}}
+   overlay.innerHTML='<strong>تبریک میگم شما بردید و ۱۲۵-۱۰ نشدید! 🎉🏆</strong><span>امتیاز نهایی: '+finalScore.toLocaleString('fa-IR')+' · قهرمان شهر فرش شدی!</span>';overlay.hidden=false;
+   return;
+  }
   const hit=obstacles.some(o=>player.x+9>o.x&&player.x-9<o.x+o.w&&player.y>ground-o.h+5);
   const caught=difficulty==='hard'?(score>45&&Math.floor(score)%125<1):(score>80&&Math.floor(score)%220<1);
   if(hit||caught){endGame();return;}
