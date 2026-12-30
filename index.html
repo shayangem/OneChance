@@ -119,6 +119,9 @@ footer{backdrop-filter:blur(12px)}
 .city-enter:hover{transform:translateY(-3px);box-shadow:0 0 34px #ff233f88}
 .booking-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}.booking-slot{display:flex;align-items:center;gap:12px;min-height:76px;padding:15px 18px;background:linear-gradient(120deg,#160b14f5,#09080ef5);border:1px solid #ff33465b;cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}.booking-slot:hover{transform:translateY(-2px);border-color:#ff6475;box-shadow:0 0 18px #ff233f24}.booking-slot:has(input:checked){border-color:#ff334f;box-shadow:0 0 20px #ff233f45;background:linear-gradient(120deg,#2a0d19,#100910)}.booking-slot input{width:18px;height:18px;accent-color:#ff2948;flex:0 0 auto}.booking-slot .slot-time{font-weight:800;color:#fff}.booking-slot strong{margin-right:auto;color:var(--gold);font-size:.9rem;white-space:nowrap}
 .booking-slot.slot-full{opacity:.55;border-color:#777;cursor:not-allowed;background:linear-gradient(120deg,#171419,#0b0a0e)}.booking-slot.slot-full:hover{transform:none;box-shadow:none;border-color:#777}.booking-slot.slot-full .slot-time,.booking-slot.slot-full strong{color:#aaa}.slot-status{margin-right:auto;color:#ff8794;font-size:.75rem;font-weight:800;white-space:nowrap}.booking-slot.slot-full strong{margin-right:0}.reserve-button{min-width:210px}.reservation-success{max-width:760px;margin:24px auto 0;padding:24px;text-align:center;background:linear-gradient(135deg,#10251b,#0b1110);border:1px solid #3fe7a1;box-shadow:0 0 25px #3fe7a125;line-height:2}.reservation-success strong{color:#70f0ae;font-size:1.15rem}.reservation-success p{margin:8px 0 0;color:#f1e8ed}@media(max-width:650px){.booking-list{grid-template-columns:1fr}.booking-slot{padding:14px}.booking-slot strong{font-size:.82rem}}.service-panel{margin:28px 0 18px;padding:22px;border:1px solid #74303d;border-radius:18px;background:#160d12}.service-panel h3{margin:0 0 8px;color:var(--gold)}.service-panel>p{color:#d3c2cb;margin:0 0 16px}.service-list{display:grid;gap:10px}.booking-total{margin-top:18px;padding:15px;border-radius:12px;background:#28131b;color:var(--gold);font-weight:800;text-align:center;font-size:1.08rem}
+
+/* Chef profile cards */
+.chef-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chef-card{border:1px solid #9a4354;border-radius:14px;background:linear-gradient(145deg,#211019,#0c090e);overflow:hidden}.chef-card[open]{border-color:#ffc45c;box-shadow:0 0 22px #ffbd4b22}.chef-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px 1fr;gap:5px 13px;align-items:center;padding:14px}.chef-card summary::-webkit-details-marker{display:none}.chef-photo{grid-row:span 3;width:72px;height:82px;border-radius:10px;display:grid;place-items:center;background:#fff;color:#333;font-size:2.2rem;border:2px solid #e6c78d}.chef-card-title{font-size:1.05rem;font-weight:900;color:#fff}.chef-price{color:#ffd477;font-size:.82rem;font-weight:800}.chef-open{color:#d5c3cb;font-size:.76rem}.chef-details{padding:4px 16px 16px;border-top:1px solid #ffffff1c;line-height:1.95;color:#eee}.chef-details h4{color:#ffd477;margin:12px 0 4px}.chef-details p{margin:7px 0}.chef-select{display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px;border:1px solid #ffbd5c66;border-radius:9px;color:#fff;font-weight:800;cursor:pointer}.chef-select input{accent-color:#ffbd5c;width:18px;height:18px}.chef-card:has(input:checked){border-color:#50d89b}@media(max-width:650px){.chef-cards{grid-template-columns:1fr}}
 /* Compact dog button and FAQ support panel */
 .crest-corner{padding:0;border:0;background:transparent}
 .crest-corner:before{inset:-3px;border-width:1px}
@@ -331,10 +334,26 @@ footer{backdrop-filter:blur(12px)}
 <label class="booking-slot"><input type="checkbox" class="city-service" data-price="50" value="مراقبت از بوبز"><span class="slot-time">مراقبت از بوبز</span><strong>۵۰ هزار تومان</strong></label>
 </div>
 <div class="service-panel provider-panel">
-<h3>انتخاب آشپز خدمات‌دهنده</h3><p>فقط یک آشپز رو انتخاب کن.</p>
-<div class="service-list">
-<label class="booking-slot"><input type="radio" name="cityProvider" value="سپهرعلی"><span class="slot-time">سپهرعلی</span></label>
-<label class="booking-slot"><input type="radio" name="cityProvider" value="پارسا غمیلویی"><span class="slot-time">پارسا غمیلویی</span></label>
+<h3>انتخاب آشپز خدمات‌دهنده</h3><p>برای دیدن معرفی هر آشپز، کارت او را باز کن و سپس انتخابش کن.</p>
+<div class="chef-cards">
+<details class="chef-card">
+<summary><span class="chef-photo chef-photo-sepehr" role="img" aria-label="جایگاه تصویر سپهرعلی"><span>👨‍🍳</span></span><span class="chef-card-title">سپهرعلی</span><span class="chef-price">تعرفه بالاتر</span><span class="chef-open">مشاهده معرفی</span></summary>
+<div class="chef-details">
+<h4>سپهرعلی | سرآشپز باتجربه</h4>
+<p>۲۰ ساله، با ۱۳ سال سابقه در زیرزمین شهر فرش. تخصص در CM در دهان و مراقبت از پیشی و درست کردن غذاهای عالی برای مشتری.</p>
+<p>به دلیل سابقه بیشتر، انتخاب سپهرعلی برای آشپز گران‌تر خواهد بود. تجربه‌ی طولانی او باعث شده با روند خدمات و سلیقه‌ی مشتری‌ها آشنایی خوبی داشته باشد.</p>
+<label class="chef-select"><input type="radio" name="cityProvider" value="سپهرعلی"> انتخاب سپهرعلی</label>
+</div>
+</details>
+<details class="chef-card">
+<summary><span class="chef-photo chef-photo-parsa" role="img" aria-label="جایگاه تصویر پارسا غمیلویی"><span>👨‍🍳</span></span><span class="chef-card-title">پارسا غمیلویی</span><span class="chef-price">اقتصادی‌تر</span><span class="chef-open">مشاهده معرفی</span></summary>
+<div class="chef-details">
+<h4>پارسا غمیلویی | آشپز جوان و پرتلاش</h4>
+<p>۱۸ ساله و با ۴ سال سابقه. با اینکه تجربه‌اش کمتر از سپهرعلی است، توانسته در مهارت‌های زیادی مانند مراقبت از بوبز، FJ ویژه و SK تخصص پیدا کند.</p>
+<p>به دلیل سابقه کمتر، انتخاب این آشپز ارزان‌تر خواهد بود. پارسا با انرژی و دقت، تلاش می‌کند تجربه‌ی خوبی برای مشتری‌ها بسازد.</p>
+<label class="chef-select"><input type="radio" name="cityProvider" value="پارسا غمیلویی"> انتخاب پارسا غمیلویی</label>
+</div>
+</details>
 </div>
 </div>
 <div class="booking-total" id="bookingTotal">مجموع سانس و خدمات: ۰ تومان</div>
