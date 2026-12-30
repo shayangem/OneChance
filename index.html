@@ -215,6 +215,7 @@ footer{backdrop-filter:blur(12px)}
 .wheel-display{grid-column:2;grid-row:1/3;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px double #f0c66e;background:conic-gradient(#8b1730 0 60deg,#e5b95e 60deg 120deg,#164c39 120deg 180deg,#8b1730 180deg 240deg,#e5b95e 240deg 300deg,#164c39 300deg);box-shadow:0 0 25px #e8bd6750,inset 0 0 0 5px #160c12;color:white;text-shadow:0 2px 5px #000}
 .wheel-display span{font-size:.7rem;font-weight:900}.wheel-display strong{font-size:1.05rem}.wheel-display small{font-size:.48rem;letter-spacing:.1em}.wheel-display.spinning{animation:wheelSpin 1.7s cubic-bezier(.12,.75,.2,1)}
 @keyframes wheelSpin{to{transform:rotate(1440deg)}}.wheel-panel>.game-button{grid-column:1/-1}
+.runner-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 5px}.runner-mode-btn{margin:0!important;opacity:.72}.runner-mode-btn.active{opacity:1;border-color:#f3ce78!important;box-shadow:0 0 14px #e8bd6755}.runner-mode-note{margin:4px 0 8px;color:#f3d7a0;font-size:.76rem;line-height:1.8}
 .runner-hud{display:flex;justify-content:space-between;padding:9px 12px;margin:12px 0 0;background:#100b12;border:1px solid #ff405b66;color:#f5d6dc;font-size:.8rem}
 .runner-hud b{color:#ffe09a;font-variant-numeric:tabular-nums}.runner-scene{position:relative;overflow:hidden;border:2px solid #a87d45;background:#c78d5a;line-height:0}
 .runner-scene canvas{display:block;width:100%;height:auto;touch-action:manipulation}.runner-overlay[hidden]{display:none}.runner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#09070dcc;color:white;text-align:center;line-height:1.7}.runner-overlay strong{font-size:1.1rem;color:#ffe0a0}.runner-overlay span{font-size:.78rem}
@@ -289,6 +290,11 @@ footer{backdrop-filter:blur(12px)}
  <article class="game-card runner-card">
   <div class="game-icon">🏃</div><span class="game-label">PEJMAN CHASE · CARPET CITY</span><h3>فرار از پژمان!</h3>
   <p>توی شهر فرش بدو، از موانع بپر و نذار پژمان جمشیدی بهت برسه! هرچی بیشتر دوام بیاری رکوردت بالاتر می‌ره.</p>
+  <div class="runner-mode" role="group" aria-label="انتخاب درجه سختی">
+   <button type="button" class="game-button runner-mode-btn active" id="runnerEasy" aria-pressed="true">آسان 😊</button>
+   <button type="button" class="game-button runner-mode-btn" id="runnerHard" aria-pressed="false">سخت 🔥</button>
+  </div>
+  <p class="runner-mode-note" id="runnerModeNote">حالت آسان: از دست پژمان فرار کن!</p>
   <div class="runner-hud"><span>امتیاز: <b id="runnerScore">۰</b></span><span>رکورد: <b id="runnerBest">۰</b></span></div>
   <div class="runner-scene" id="runnerScene">
    <canvas id="runnerCanvas" width="900" height="330" aria-label="بازی فرار در شهر فرش"></canvas>
@@ -465,6 +471,16 @@ wheelButton.addEventListener('click',()=>{
  const pejmanPhoto=new Image();pejmanPhoto.crossOrigin='anonymous';pejmanPhoto.src='https://upload.wikimedia.org/wikipedia/commons/9/95/Pejman_jamshidi_%282022%29.jpg';
  const overlay=document.getElementById('runnerOverlay'),startBtn=document.getElementById('runnerStart'),jumpBtn=document.getElementById('runnerJump');
  const scoreEl=document.getElementById('runnerScore'),bestEl=document.getElementById('runnerBest');
+ const easyBtn=document.getElementById('runnerEasy'),hardBtn=document.getElementById('runnerHard'),modeNote=document.getElementById('runnerModeNote');
+ let difficulty='easy';
+ function setDifficulty(mode){
+  if(running)return;
+  difficulty=mode;
+  easyBtn.classList.toggle('active',mode==='easy');hardBtn.classList.toggle('active',mode==='hard');
+  easyBtn.setAttribute('aria-pressed',String(mode==='easy'));hardBtn.setAttribute('aria-pressed',String(mode==='hard'));
+  modeNote.textContent=mode==='hard'?'حالت سخت: بخاری و برق رو روشن گذاشتی! حالا باید از دست پزشکیان فرار کنی! 😅🔥':'حالت آسان: از دست پژمان جمشیدی فرار کن! 😊';
+  overlay.innerHTML=mode==='hard'?'<strong>بخاری و برق رو روشن گذاشتی! 😳</strong><span>باید از دست پزشکیان فرار کنی! برای شروع آماده‌ای؟</span>':'<strong>پژمان داره میاد! 😅</strong><span>برای شروع دکمه زیر رو بزن</span>';
+ }
  let running=false,raf=0,last=0,score=0,speed=5,spawn=0,obstacles=[],dust=[],player={x:150,y:0,vy:0,ground:true};
  let best=0;try{best=Number(localStorage.getItem('onechance_runner_best_v1'))||0;}catch(e){}
  bestEl.textContent=best.toLocaleString('fa-IR');
@@ -570,29 +586,32 @@ wheelButton.addEventListener('click',()=>{
  } function drawObstacle(o){ctx.fillStyle='#5d2f25';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#e9a45f';ctx.fillRect(o.x+5,ground-o.h+5,o.w-10,7);ctx.fillStyle='#3c211d';ctx.fillRect(o.x+o.w/2-3,ground-o.h+14,6,o.h-14);}
  function frame(t){
   if(!running)return;const dt=Math.min(32,t-last||16);last=t;
-  score+=dt*.012;speed=Math.min(11,5+score*.025);spawn-=dt;
-  if(spawn<=0){const h=28+fairRandom(42),w=22+fairRandom(18);obstacles.push({x:930,w,h});spawn=850+fairRandom(650)-Math.min(350,score*2);}
+  score+=dt*.012;speed=difficulty==='hard'?Math.min(15,7.2+score*.045):Math.min(11,5+score*.025);spawn-=dt;
+  if(spawn<=0){const hard=difficulty==='hard';const h=(hard?38:28)+fairRandom(hard?52:42),w=(hard?28:22)+fairRandom(hard?22:18);obstacles.push({x:930,w,h});spawn=(hard?520:850)+fairRandom(hard?420:650)-Math.min(hard?260:350,score*2);}
   player.vy+=.72*(dt/16);player.y+=player.vy*(dt/16);
   if(player.y>=ground){player.y=ground;player.vy=0;player.ground=true;}
   obstacles.forEach(o=>o.x-=speed*(dt/16));obstacles=obstacles.filter(o=>o.x+o.w>0);
   drawCity();obstacles.forEach(drawObstacle);drawPursuer();drawPlayer();
+  if(difficulty==='hard'){ctx.fillStyle='#fff0d4';ctx.font='bold 16px Tahoma';ctx.fillText('فرار کن! پزشکیان دنبالت است',620,28);}
   scoreEl.textContent=Math.floor(score).toLocaleString('fa-IR');
   const hit=obstacles.some(o=>player.x+9>o.x&&player.x-9<o.x+o.w&&player.y>ground-o.h+5);
-  const caught=score>80&&Math.floor(score)%220<1;
+  const caught=difficulty==='hard'?(score>45&&Math.floor(score)%125<1):(score>80&&Math.floor(score)%220<1);
   if(hit||caught){endGame();return;}
   raf=requestAnimationFrame(frame);
  }
  function endGame(){
-  running=false;cancelAnimationFrame(raf);startBtn.textContent='دوباره فرار کن';
+  running=false;cancelAnimationFrame(raf);startBtn.textContent='دوباره فرار کن';easyBtn.disabled=false;hardBtn.disabled=false;
   const finalScore=Math.floor(score);
   if(finalScore>best){best=finalScore;bestEl.textContent=best.toLocaleString('fa-IR');try{localStorage.setItem('onechance_runner_best_v1',String(best));}catch(e){}}
-  overlay.innerHTML='<strong>پژمان نزدیک شد! 😂</strong><span>امتیازت: '+finalScore.toLocaleString('fa-IR')+' · برای تلاش دوباره آماده‌ای؟</span>';overlay.hidden=false;
+  overlay.innerHTML=(difficulty==='hard'?'<strong>پزشکیان گرفتت! 😅</strong>':'<strong>پژمان نزدیک شد! 😂</strong>')+'<span>امتیازت: '+finalScore.toLocaleString('fa-IR')+' · برای تلاش دوباره آماده‌ای؟</span>';overlay.hidden=false;
  }
  function startGame(){
-  cancelAnimationFrame(raf);running=true;score=0;speed=5;spawn=500;obstacles=[];player.y=ground;player.vy=0;player.ground=true;last=0;
-  overlay.hidden=true;startBtn.textContent='در حال فرار...';drawCity();raf=requestAnimationFrame(frame);
+  cancelAnimationFrame(raf);running=true;score=0;speed=difficulty==='hard'?7.2:5;spawn=difficulty==='hard'?350:500;obstacles=[];player.y=ground;player.vy=0;player.ground=true;last=0;
+  overlay.hidden=true;startBtn.textContent='در حال فرار...';easyBtn.disabled=true;hardBtn.disabled=true;drawCity();raf=requestAnimationFrame(frame);
  }
  startBtn.addEventListener('click',startGame);jumpBtn.addEventListener('click',jump);
+ easyBtn.addEventListener('click',()=>setDifficulty('easy'));hardBtn.addEventListener('click',()=>setDifficulty('hard'));
+ setDifficulty('easy');
  canvas.addEventListener('pointerdown',jump);
  document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&document.getElementById('games').classList.contains('active')){e.preventDefault();jump();}});
  drawCity();drawPursuer();drawPlayer();
