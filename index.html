@@ -462,6 +462,7 @@ wheelButton.addEventListener('click',()=>{
 // بازی دونده شهر فرش: پرش از موانع و فرار از پژمان
 (()=>{
  const canvas=document.getElementById('runnerCanvas'),ctx=canvas.getContext('2d');
+ const pejmanPhoto=new Image();pejmanPhoto.crossOrigin='anonymous';pejmanPhoto.src='https://upload.wikimedia.org/wikipedia/commons/9/95/Pejman_jamshidi_%282022%29.jpg';
  const overlay=document.getElementById('runnerOverlay'),startBtn=document.getElementById('runnerStart'),jumpBtn=document.getElementById('runnerJump');
  const scoreEl=document.getElementById('runnerScore'),bestEl=document.getElementById('runnerBest');
  let running=false,raf=0,last=0,score=0,speed=5,spawn=0,obstacles=[],dust=[],player={x:150,y:0,vy:0,ground:true};
@@ -511,22 +512,62 @@ wheelButton.addEventListener('click',()=>{
   ctx.fillStyle='#fff0d4';ctx.font='bold 17px Tahoma';ctx.fillText('بازار بزرگ شهر فرش',22,28);
  }
  function drawPlayer(){
-  const y=player.y;
-  ctx.strokeStyle='#20202a';ctx.lineWidth=9;ctx.lineCap='round';
-  ctx.beginPath();ctx.moveTo(player.x,y-35);ctx.lineTo(player.x-5,y-7);ctx.lineTo(player.x-17,y+2);ctx.moveTo(player.x-5,y-7);ctx.lineTo(player.x+11,y+2);ctx.stroke();
-  ctx.strokeStyle='#f0c7a2';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(player.x,y-30);ctx.lineTo(player.x-13,y-17);ctx.moveTo(player.x,y-30);ctx.lineTo(player.x+12,y-18);ctx.stroke();
-  rounded(player.x-12,y-62,24,29,8,'#2f75a8');ctx.fillStyle='#f0c7a2';ctx.beginPath();ctx.arc(player.x,y-74,12,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#222';ctx.beginPath();ctx.arc(player.x,y-78,12,Math.PI,Math.PI*2);ctx.fill();
+  const y=player.y, bob=player.ground?Math.sin(score*.7)*2:0, x=player.x;
+  ctx.save();ctx.translate(x,y+bob);
+  // shadow
+  ctx.fillStyle='#2b1717aa';ctx.beginPath();ctx.ellipse(0,2,22,5,0,0,Math.PI*2);ctx.fill();
+  // running legs and sneakers
+  const swing=Math.sin(score*1.8)*7;
+  ctx.lineCap='round';
+  ctx.strokeStyle='#182331';ctx.lineWidth=10;
+  ctx.beginPath();ctx.moveTo(-5,-24);ctx.lineTo(-10+swing,-10);ctx.lineTo(-17+swing,0);ctx.moveTo(5,-24);ctx.lineTo(11-swing,-11);ctx.lineTo(17-swing,0);ctx.stroke();
+  rounded(-25+swing,-4,17,7,3,'#e8e9ed');rounded(9-swing,-4,17,7,3,'#e8e9ed');
+  ctx.strokeStyle='#f4f4f4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-22+swing,-1);ctx.lineTo(-12+swing,-1);ctx.moveTo(12-swing,-1);ctx.lineTo(22-swing,-1);ctx.stroke();
+  // hoodie torso with fabric shading
+  const body=ctx.createLinearGradient(-15,-67,16,-24);body.addColorStop(0,'#42a6c8');body.addColorStop(.55,'#17648b');body.addColorStop(1,'#103b61');
+  ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-12,-67);ctx.quadraticCurveTo(-20,-60,-15,-28);ctx.quadraticCurveTo(0,-21,15,-28);ctx.quadraticCurveTo(20,-59,12,-67);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#8ad5e8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-58);ctx.lineTo(0,-31);ctx.stroke();
+  ctx.fillStyle='#0d3851';ctx.beginPath();ctx.roundRect(-8,-48,16,10,4);ctx.fill();
+  // sleeves and hands
+  ctx.strokeStyle='#17648b';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-10,-61);ctx.lineTo(-20,-46+swing*.35);ctx.moveTo(10,-61);ctx.lineTo(20,-48-swing*.35);ctx.stroke();
+  ctx.fillStyle='#e9b995';ctx.beginPath();ctx.arc(-21,-44+swing*.35,4,0,Math.PI*2);ctx.arc(21,-46-swing*.35,4,0,Math.PI*2);ctx.fill();
+  // neck and face
+  ctx.fillStyle='#d99c78';ctx.fillRect(-5,-73,10,9);
+  ctx.fillStyle='#efbd98';ctx.beginPath();ctx.ellipse(0,-82,12,14,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#30231f';ctx.beginPath();ctx.arc(0,-87,12,Math.PI,Math.PI*2);ctx.lineTo(10,-84);ctx.quadraticCurveTo(3,-91,-5,-87);ctx.fill();
+  ctx.fillStyle='#27212a';ctx.fillRect(-7,-82,3,2);ctx.fillRect(4,-82,3,2);
+  ctx.strokeStyle='#9c594b';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-3,-75);ctx.quadraticCurveTo(0,-73,3,-75);ctx.stroke();
+  // backpack
+  ctx.fillStyle='#d8a34f';ctx.beginPath();ctx.roundRect(-17,-62,7,22,3);ctx.fill();
+  ctx.restore();
  }
  function drawPursuer(){
   const x=score<20?42:Math.max(28,85-Math.min(55,(score-20)*.4));
-  ctx.fillStyle='#26344c';ctx.fillRect(x-13,ground-59,27,42);
-  ctx.fillStyle='#e4b58e';ctx.beginPath();ctx.arc(x,ground-70,14,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#29212a';ctx.beginPath();ctx.arc(x,ground-75,14,Math.PI,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='#26344c';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x-7,ground-18);ctx.lineTo(x-17,ground);ctx.moveTo(x+7,ground-18);ctx.lineTo(x+17,ground);ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='bold 13px Tahoma';ctx.fillText('پژمان جمشیدی',x+20,ground-76);
- }
- function drawObstacle(o){ctx.fillStyle='#5d2f25';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#e9a45f';ctx.fillRect(o.x+5,ground-o.h+5,o.w-10,7);ctx.fillStyle='#3c211d';ctx.fillRect(o.x+o.w/2-3,ground-o.h+14,6,o.h-14);}
+  const y=ground, bob=Math.sin(score*1.6)*2;
+  ctx.save();ctx.translate(x,y+bob);
+  ctx.fillStyle='#25151588';ctx.beginPath();ctx.ellipse(0,2,24,5,0,0,Math.PI*2);ctx.fill();
+  // running legs
+  const swing=Math.sin(score*1.7)*8;ctx.lineCap='round';ctx.strokeStyle='#202a3c';ctx.lineWidth=10;
+  ctx.beginPath();ctx.moveTo(-6,-24);ctx.lineTo(-11+swing,-10);ctx.lineTo(-18+swing,0);ctx.moveTo(6,-24);ctx.lineTo(12-swing,-10);ctx.lineTo(18-swing,0);ctx.stroke();
+  // coat and arms
+  const coat=ctx.createLinearGradient(-15,-65,15,-20);coat.addColorStop(0,'#242c3c');coat.addColorStop(1,'#080e1b');
+  ctx.fillStyle=coat;ctx.beginPath();ctx.moveTo(-12,-63);ctx.lineTo(12,-63);ctx.lineTo(16,-25);ctx.quadraticCurveTo(0,-18,-16,-25);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#171e2c';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-10,-56);ctx.lineTo(-20,-42);ctx.moveTo(10,-56);ctx.lineTo(20,-42);ctx.stroke();
+  ctx.fillStyle='#d9a080';ctx.beginPath();ctx.arc(-21,-40,4,0,Math.PI*2);ctx.arc(21,-40,4,0,Math.PI*2);ctx.fill();
+  // photo head crop
+  if(pejmanPhoto.complete&&pejmanPhoto.naturalWidth){
+   ctx.save();ctx.beginPath();ctx.arc(0,-78,17,0,Math.PI*2);ctx.clip();
+   const iw=pejmanPhoto.naturalWidth,ih=pejmanPhoto.naturalHeight;
+   const side=Math.min(iw,ih)*.68;
+   ctx.drawImage(pejmanPhoto,(iw-side)/2,ih*.08,side,side,-18,-96,36,36);
+   ctx.restore();
+   ctx.strokeStyle='#f2d2b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-78,17,0,Math.PI*2);ctx.stroke();
+  }else{
+   ctx.fillStyle='#e2b18d';ctx.beginPath();ctx.arc(0,-78,16,0,Math.PI*2);ctx.fill();
+  }
+  ctx.fillStyle='#fff';ctx.font='bold 12px Tahoma';ctx.textAlign='left';ctx.fillText('پژمان جمشیدی',22,-75);
+  ctx.restore();
+ } function drawObstacle(o){ctx.fillStyle='#5d2f25';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#e9a45f';ctx.fillRect(o.x+5,ground-o.h+5,o.w-10,7);ctx.fillStyle='#3c211d';ctx.fillRect(o.x+o.w/2-3,ground-o.h+14,6,o.h-14);}
  function frame(t){
   if(!running)return;const dt=Math.min(32,t-last||16);last=t;
   score+=dt*.012;speed=Math.min(11,5+score*.025);spawn-=dt;
