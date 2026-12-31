@@ -123,9 +123,7 @@ footer{backdrop-filter:blur(12px)}
 /* Chef profile cards */
 .chef-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chef-card{border:1px solid #9a4354;border-radius:14px;background:linear-gradient(145deg,#211019,#0c090e);overflow:hidden}.chef-card[open]{position:fixed;z-index:110;left:50%;top:50%;transform:translate(-50%,-50%);width:min(590px,calc(100vw - 28px));max-height:min(86vh,760px);overflow:auto;border-color:#ffc45c;box-shadow:0 0 0 100vmax rgba(0,0,0,.82),0 0 42px #ffbd4b35}.chef-card[open] summary{position:sticky;top:0;background:linear-gradient(145deg,#211019,#0c090e);z-index:2}.chef-modal-close{display:block;margin:12px 0 0 auto;padding:7px 15px;border:1px solid #ff7182;border-radius:8px;background:#28101a;color:#fff;font:inherit;font-weight:800;cursor:pointer}.chef-modal-close:hover{background:#4a1425}.chef-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px 1fr;gap:5px 13px;align-items:center;padding:14px}.chef-card summary::-webkit-details-marker{display:none}.chef-photo{grid-row:span 3;width:72px;height:82px;border-radius:10px;display:grid;place-items:center;background:#fff;color:#333;font-size:2.2rem;border:2px solid #e6c78d}.chef-card-title{font-size:1.05rem;font-weight:900;color:#fff}.chef-price{color:#ffd477;font-size:.82rem;font-weight:800}.chef-open{color:#d5c3cb;font-size:.76rem}.chef-details{padding:4px 16px 16px;border-top:1px solid #ffffff1c;line-height:1.95;color:#eee}.chef-details h4{color:#ffd477;margin:12px 0 4px}.chef-details p{margin:7px 0}.chef-select{display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px;border:1px solid #ffbd5c66;border-radius:9px;color:#fff;font-weight:800;cursor:pointer}.chef-select input{accent-color:#ffbd5c;width:18px;height:18px}.chef-card:has(input:checked){border-color:#50d89b}@media(max-width:650px){.chef-cards{grid-template-columns:1fr}}
 
-// Chef profile cards open as focused modal menus.
-document.querySelectorAll('.chef-modal-close').forEach(button=>button.addEventListener('click',()=>{button.closest('.chef-card')?.removeAttribute('open');}));
-document.querySelectorAll('.chef-card').forEach(card=>card.addEventListener('click',event=>{if(event.target===card){card.removeAttribute('open');}}));
+/* Chef modal handlers are registered at the end of the document. */
 /* Compact dog button and FAQ support panel */
 .crest-corner{padding:0;border:0;background:transparent}
 .crest-corner:before{inset:-3px;border-width:1px}
@@ -229,6 +227,13 @@ document.querySelectorAll('.chef-card').forEach(card=>card.addEventListener('cli
 .runner-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.runner-help{min-height:0!important;margin:9px 0 0!important;font-size:.72rem!important;color:#cbbcc4!important}
 @media(max-width:760px){.games-grid{grid-template-columns:1fr}.wheel-panel{grid-template-columns:1fr 100px}.wheel-display{width:92px;height:92px}}
 
+
+/* OneChance support panel: transparent surface, preserve readable content */
+.help-panel{background:transparent!important;border:0!important;box-shadow:none!important}
+.help-faq details{background:rgba(13,10,17,.88)!important}
+.help-overlay{background:rgba(0,0,0,.76)!important}
+/* Keep chef close controls above the profile content */
+.chef-card[open] .chef-modal-close{position:sticky;top:58px;z-index:5}
 </style></head>
 <body>
 <div class="oc-cursor" aria-hidden="true"></div><div class="oc-cursor-dot" aria-hidden="true"></div>
@@ -730,6 +735,24 @@ escapeSubmit.addEventListener('click',()=>{
 });
 
 escapeAnswer.addEventListener('keydown',e=>{if(e.key==='Enter')escapeSubmit.click();});
-</script></body></html>
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.chef-modal-close').forEach(button=>{
+  button.addEventListener('click',event=>{
+   event.preventDefault();
+   event.stopPropagation();
+   const card=button.closest('.chef-card');
+   if(card) card.open=false;
+  });
+ });
+ document.querySelectorAll('.chef-card').forEach(card=>{
+  card.addEventListener('click',event=>{
+   if(event.target===card) card.open=false;
+  });
+ });
+});
+</script>
+</body></html>
 
 <!-- Trigger GitHub Pages rebuild: 2026-12-30 -->
