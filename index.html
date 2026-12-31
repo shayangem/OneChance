@@ -626,8 +626,8 @@ wheelButton.addEventListener('click',()=>{
  } function drawObstacle(o){ctx.fillStyle='#5d2f25';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#e9a45f';ctx.fillRect(o.x+5,ground-o.h+5,o.w-10,7);ctx.fillStyle='#3c211d';ctx.fillRect(o.x+o.w/2-3,ground-o.h+14,6,o.h-14);}
  function frame(t){
   if(!running)return;const dt=Math.min(32,t-last||16);last=t;
-  score+=dt*.012;speed=difficulty==='hard'?Math.min(15,7.2+score*.045):Math.min(11,5+score*.025);spawn-=dt;
-  if(spawn<=0){const hard=difficulty==='hard';const h=(hard?38:28)+fairRandom(hard?52:42),w=(hard?28:22)+fairRandom(hard?22:18);obstacles.push({x:930,w,h});spawn=(hard?520:850)+fairRandom(hard?420:650)-Math.min(hard?260:350,score*2);}
+  score+=dt*.012;speed=difficulty==='hard'?Math.min(12.5,7.2+score*.025):Math.min(9.5,5+score*.015);spawn-=dt;
+  if(spawn<=0){const hard=difficulty==='hard';const h=(hard?38:28)+fairRandom(hard?52:42),w=(hard?28:22)+fairRandom(hard?22:18);obstacles.push({x:930,w,h});spawn=(hard?760:1050)+fairRandom(hard?420:650)-Math.min(hard?220:260,score*.75);}
   player.vy+=.72*(dt/16);player.y+=player.vy*(dt/16);
   if(player.y>=ground){player.y=ground;player.vy=0;player.ground=true;}
   obstacles.forEach(o=>o.x-=speed*(dt/16));obstacles=obstacles.filter(o=>o.x+o.w>0);
@@ -642,15 +642,14 @@ wheelButton.addEventListener('click',()=>{
    return;
   }
   const hit=obstacles.some(o=>player.x+9>o.x&&player.x-9<o.x+o.w&&player.y>ground-o.h+5);
-  const caught=difficulty==='hard'?(score>45&&Math.floor(score)%125<1):(score>80&&Math.floor(score)%220<1);
-  if(hit||caught){endGame();return;}
+  if(hit){endGame();return;}
   raf=requestAnimationFrame(frame);
  }
  function endGame(){
   running=false;cancelAnimationFrame(raf);startBtn.textContent='دوباره فرار کن';easyBtn.disabled=false;hardBtn.disabled=false;
   const finalScore=Math.floor(score);
   if(finalScore>best){best=finalScore;bestEl.textContent=best.toLocaleString('fa-IR');try{localStorage.setItem('onechance_runner_best_v1',String(best));}catch(e){}}
-  overlay.innerHTML=(difficulty==='hard'?'<strong>پزشکیان گرفتت! 😅</strong>':'<strong>پژمان نزدیک شد! 😂</strong>')+'<span>امتیازت: '+finalScore.toLocaleString('fa-IR')+' · برای تلاش دوباره آماده‌ای؟</span>';overlay.hidden=false;
+  overlay.innerHTML='<strong>۱۲۵-۱۰ شدی! 😂</strong><span>'+(difficulty==='hard'?'پزشکیان':'پژمان جمشیدی')+' بهت رسید! امتیازت: '+finalScore.toLocaleString('fa-IR')+' · دوباره تلاش کن!</span>';overlay.hidden=false;
  }
  function startGame(){
   cancelAnimationFrame(raf);running=true;score=0;speed=difficulty==='hard'?7.2:5;spawn=difficulty==='hard'?350:500;obstacles=[];player.y=ground;player.vy=0;player.ground=true;last=0;
