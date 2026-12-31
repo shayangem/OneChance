@@ -300,8 +300,8 @@ footer{backdrop-filter:blur(12px)}
   </div>
  </article>
  <article class="game-card runner-card">
-  <div class="game-icon">🏃</div><span class="game-label">PEJMAN CHASE · CARPET CITY</span><h3>فرار از پژمان!</h3>
-  <p>توی شهر فرش بدو، از موانع بپر و نذار پژمان جمشیدی بهت برسه! هرچی بیشتر دوام بیاری رکوردت بالاتر می‌ره.</p>
+  <div class="game-icon">🏃</div><span class="game-label" id="runnerGameLabel">PEJMAN CHASE · CARPET CITY</span><h3 id="runnerGameTitle">فرار از پژمان!</h3>
+  <p id="runnerGameDescription">توی شهر فرش بدو، از موانع بپر و نذار پژمان جمشیدی بهت برسه! هرچی بیشتر دوام بیاری رکوردت بالاتر می‌ره.</p>
   <div class="runner-mode" role="group" aria-label="انتخاب درجه سختی">
    <button type="button" class="game-button runner-mode-btn active" id="runnerEasy" aria-pressed="true">آسان 😊</button>
    <button type="button" class="game-button runner-mode-btn" id="runnerHard" aria-pressed="false">سخت 🔥</button>
@@ -503,9 +503,11 @@ wheelButton.addEventListener('click',()=>{
 (()=>{
  const canvas=document.getElementById('runnerCanvas'),ctx=canvas.getContext('2d');
  const pejmanPhoto=new Image();pejmanPhoto.crossOrigin='anonymous';pejmanPhoto.src='https://upload.wikimedia.org/wikipedia/commons/9/95/Pejman_jamshidi_%282022%29.jpg';
+ const pezeshkianPhoto=new Image();pezeshkianPhoto.crossOrigin='anonymous';pezeshkianPhoto.src='https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Masoud_Pezeshkian_2025_%28cropped%29.jpg/500px-Masoud_Pezeshkian_2025_%28cropped%29.jpg';
  const overlay=document.getElementById('runnerOverlay'),startBtn=document.getElementById('runnerStart'),jumpBtn=document.getElementById('runnerJump');
  const scoreEl=document.getElementById('runnerScore'),bestEl=document.getElementById('runnerBest');
  const easyBtn=document.getElementById('runnerEasy'),hardBtn=document.getElementById('runnerHard'),modeNote=document.getElementById('runnerModeNote');
+ const gameLabel=document.getElementById('runnerGameLabel'),gameTitle=document.getElementById('runnerGameTitle'),gameDescription=document.getElementById('runnerGameDescription');
  let difficulty='easy';
  function setDifficulty(mode){
   if(running)return;
@@ -513,7 +515,10 @@ wheelButton.addEventListener('click',()=>{
   easyBtn.classList.toggle('active',mode==='easy');hardBtn.classList.toggle('active',mode==='hard');
   easyBtn.setAttribute('aria-pressed',String(mode==='easy'));hardBtn.setAttribute('aria-pressed',String(mode==='hard'));
   modeNote.textContent=mode==='hard'?'حالت سخت: بخاری و برق رو روشن گذاشتی! حالا باید از دست پزشکیان فرار کنی! 😅🔥':'حالت آسان: از دست پژمان جمشیدی فرار کن! 😊';
-  overlay.innerHTML=mode==='hard'?'<strong>بخاری و برق رو روشن گذاشتی! 😳</strong><span>باید از دست پزشکیان فرار کنی! برای شروع آماده‌ای؟</span>':'<strong>پژمان داره میاد! 😅</strong><span>برای شروع دکمه زیر رو بزن</span>';
+  gameLabel.textContent=mode==='hard'?'PEZESHKIAN CHASE · CARPET CITY':'PEJMAN CHASE · CARPET CITY';
+  gameTitle.textContent=mode==='hard'?'فرار از پزشکیان!':'فرار از پژمان!';
+  gameDescription.textContent=mode==='hard'?'توی شهر فرش بدو، از موانع بپر و نذار مسعود پزشکیان بهت برسه!':'توی شهر فرش بدو، از موانع بپر و نذار پژمان جمشیدی بهت برسه! هرچی بیشتر دوام بیاری رکوردت بالاتر می‌ره.';
+  overlay.innerHTML=mode==='hard'?'<strong>پزشکیان داره میاد! 😳</strong><span>برای شروع فرار آماده‌ای؟</span>':'<strong>پژمان داره میاد! 😅</strong><span>برای شروع دکمه زیر رو بزن</span>';
  }
  let running=false,raf=0,last=0,score=0,speed=5,spawn=0,obstacles=[],dust=[],player={x:150,y:0,vy:0,ground:true};
  let best=0;try{best=Number(localStorage.getItem('onechance_runner_best_v1'))||0;}catch(e){}
@@ -605,17 +610,18 @@ wheelButton.addEventListener('click',()=>{
   ctx.strokeStyle='#171e2c';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-10,-56);ctx.lineTo(-20,-42);ctx.moveTo(10,-56);ctx.lineTo(20,-42);ctx.stroke();
   ctx.fillStyle='#d9a080';ctx.beginPath();ctx.arc(-21,-40,4,0,Math.PI*2);ctx.arc(21,-40,4,0,Math.PI*2);ctx.fill();
   // photo head crop
-  if(pejmanPhoto.complete&&pejmanPhoto.naturalWidth){
+  const pursuerPhoto=difficulty==='hard'?pezeshkianPhoto:pejmanPhoto;
+  if(pursuerPhoto.complete&&pursuerPhoto.naturalWidth){
    ctx.save();ctx.beginPath();ctx.arc(0,-78,17,0,Math.PI*2);ctx.clip();
-   const iw=pejmanPhoto.naturalWidth,ih=pejmanPhoto.naturalHeight;
+   const iw=pursuerPhoto.naturalWidth,ih=pursuerPhoto.naturalHeight;
    const side=Math.min(iw,ih)*.68;
-   ctx.drawImage(pejmanPhoto,(iw-side)/2,ih*.08,side,side,-18,-96,36,36);
+   ctx.drawImage(pursuerPhoto,(iw-side)/2,ih*.08,side,side,-18,-96,36,36);
    ctx.restore();
    ctx.strokeStyle='#f2d2b0';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-78,17,0,Math.PI*2);ctx.stroke();
   }else{
    ctx.fillStyle='#e2b18d';ctx.beginPath();ctx.arc(0,-78,16,0,Math.PI*2);ctx.fill();
   }
-  ctx.fillStyle='#fff';ctx.font='bold 12px Tahoma';ctx.textAlign='left';ctx.fillText('پژمان جمشیدی',22,-75);
+  ctx.fillStyle='#fff';ctx.font='bold 12px Tahoma';ctx.textAlign='left';ctx.fillText(difficulty==='hard'?'مسعود پزشکیان':'پژمان جمشیدی',22,-75);
   ctx.restore();
  } function drawObstacle(o){ctx.fillStyle='#5d2f25';ctx.fillRect(o.x,ground-o.h,o.w,o.h);ctx.fillStyle='#e9a45f';ctx.fillRect(o.x+5,ground-o.h+5,o.w-10,7);ctx.fillStyle='#3c211d';ctx.fillRect(o.x+o.w/2-3,ground-o.h+14,6,o.h-14);}
  function frame(t){
